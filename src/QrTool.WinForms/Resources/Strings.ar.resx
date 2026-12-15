@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Ready" xml:space="preserve">
+    <value>جاهز</value>
+  </data>
+  <data name="Common.ErrorTitle" xml:space="preserve">
+    <value>رسالة خطأ</value>
+  </data>
+  <data name="Common.WarningTitle" xml:space="preserve">
+    <value>تنبيه</value>
+  </data>
+  <data name="Common.SaveCancelled" xml:space="preserve">
+    <value>تم إلغاء الحفظ.</value>
+  </data>
+  <data name="Common.Clear" xml:space="preserve">
+    <value>&amp;مسح</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>إ&amp;غلاق</value>
+  </data>
+  <data name="Common.PngFilter" xml:space="preserve">
+    <value>صورة PNG (*.png)|*.png</value>
+  </data>
+  <data name="Common.SvgFilter" xml:space="preserve">
+    <value>صورة SVG (*.svg)|*.svg</value>
+  </data>
+  <data name="Language.English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language.Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="App.Title" xml:space="preserve">
+    <value>برنامج توليد الباركود</value>
+  </data>
+  <data name="Main.Title" xml:space="preserve">
+    <value>مولّد الباركود</value>
+  </data>
+  <data name="Main.ReadQr" xml:space="preserve">
+    <value>&amp;قراءة QR</value>
+  </data>
+  <data name="Main.LanguageLabel" xml:space="preserve">
+    <value>اللغة:</value>
+  </data>
+  <data name="Main.ContentLabel" xml:space="preserve">
+    <value>محتوى الباركود</value>
+  </data>
+  <data name="Main.ErrorCorrectionGroup" xml:space="preserve">
+    <value>مستوى تصحيح الأخطاء</value>
+  </data>
+  <data name="Main.ForegroundGroup" xml:space="preserve">
+    <value>لون الباركود</value>
+  </data>
+  <data name="Main.BackgroundGroup" xml:space="preserve">
+    <value>خلفية الباركود</value>
+  </data>
+  <data name="Main.LogoGroup" xml:space="preserve">
+    <value>اللوغو</value>
+  </data>
+  <data name="Main.PreviewLabel" xml:space="preserve">
+    <value>معاينة الباركود</value>
+  </data>
+  <data name="Main.ExportSizeLabel" xml:space="preserve">
+    <value>حجم PNG (بكسل):</value>
+  </data>
+  <data name="Main.ExportPng" xml:space="preserve">
+    <value>تصدير &amp;PNG</value>
+  </data>
+  <data name="Main.ExportSvg" xml:space="preserve">
+    <value>تصدير S&amp;VG</value>
+  </data>
+  <data name="Main.CopyImage" xml:space="preserve">
+    <value>&amp;نسخ الصورة</value>
+  </data>
+  <data name="Main.Generate" xml:space="preserve">
+    <value>&amp;معاينة الباركود</value>
+  </data>
+  <data name="Color.Black" xml:space="preserve">
+    <value>أسود</value>
+  </data>
+  <data name="Color.White" xml:space="preserve">
+    <value>أبيض</value>
+  </data>
+  <data name="Color.Custom" xml:space="preserve">
+    <value>غير ذلك</value>
+  </data>
+  <data name="Logo.Choose" xml:space="preserve">
+    <value>ا&amp;ختيار لوغو...</value>
+  </data>
+  <data name="Logo.Change" xml:space="preserve">
+    <value>ت&amp;غيير اللوغو</value>
+  </data>
+  <data name="Logo.Remove" xml:space="preserve">
+    <value>إ&amp;زالة اللوغو</value>
+  </data>
+  <data name="Logo.Size" xml:space="preserve">
+    <value>حجم اللوغو</value>
+  </data>
+  <data name="Logo.SizeFormat" xml:space="preserve">
+    <value>حجم اللوغو: {0}%</value>
+  </data>
+  <data name="Logo.Hint" xml:space="preserve">
+    <value>مع اللوغو: مستوى H تلقائيًا. النطاق الآمن 10–25%.</value>
+  </data>
+  <data name="Logo.FileDialogTitle" xml:space="preserve">
+    <value>اختيار صورة اللوغو</value>
+  </data>
+  <data name="Status.PngSaved" xml:space="preserve">
+    <value>تم حفظ الباركود ({0} بكسل).</value>
+  </data>
+  <data name="Status.SvgSaved" xml:space="preserve">
+    <value>تم حفظ ملف SVG.</value>
+  </data>
+  <data name="Status.ImageCopied" xml:space="preserve">
+    <value>تم نسخ صورة الباركود إلى الحافظة.</value>
+  </data>
+  <data name="Status.Generated" xml:space="preserve">
+    <value>تم إنشاء الباركود.</value>
+  </data>
+  <data name="Status.GeneratedWithLogo" xml:space="preserve">
+    <value>تم إنشاء الباركود مع اللوغو ({0}%).</value>
+  </data>
+  <data name="Status.LogoSelected" xml:space="preserve">
+    <value>تم اختيار اللوغو. سيُستخدم مستوى H تلقائيًا.</value>
+  </data>
+  <data name="Status.LogoRemoved" xml:space="preserve">
+    <value>تمت إزالة اللوغو.</value>
+  </data>
+  <data name="Status.LowContrast" xml:space="preserve">
+    <value>تنبيه: التباين بين لون الباركود والخلفية منخفض، وقد تفشل بعض الماسحات.</value>
+  </data>
+  <data name="Messages.LogoFallback" xml:space="preserve">
+    <value>تعذر تطبيق اللوغو بأمان، لذلك أُنشئ رمز بدون لوغو. جرّب حجمًا أصغر أو نصًا أقصر.</value>
+  </data>
+  <data name="Error.GeneratePrefix" xml:space="preserve">
+    <value>تعذر إنشاء الباركود. </value>
+  </data>
+  <data name="Error.SavePngPrefix" xml:space="preserve">
+    <value>تعذر حفظ الباركود. </value>
+  </data>
+  <data name="Error.SaveSvgPrefix" xml:space="preserve">
+    <value>تعذر حفظ ملف SVG. </value>
+  </data>
+  <data name="Error.CopyImagePrefix" xml:space="preserve">
+    <value>تعذر نسخ الصورة. </value>
+  </data>
+  <data name="Error.LoadLogoPrefix" xml:space="preserve">
+    <value>تعذر تحميل اللوغو. </value>
+  </data>
+  <data name="Error.FileNotFound" xml:space="preserve">
+    <value>تعذر العثور على الملف أو المجلد.</value>
+  </data>
+  <data name="Error.NoPermission" xml:space="preserve">
+    <value>لا توجد صلاحية للوصول إلى الملف.</value>
+  </data>
+  <data name="Error.FileAccess" xml:space="preserve">
+    <value>تعذر الوصول إلى الملف.</value>
+  </data>
+  <data name="Error.InvalidData" xml:space="preserve">
+    <value>البيانات أو الصورة غير صالحة.</value>
+  </data>
+  <data name="Error.Unexpected" xml:space="preserve">
+    <value>حدث خطأ غير متوقع.</value>
+  </data>
+  <data name="Error.OpenImagePrefix" xml:space="preserve">
+    <value>تعذر فتح الصورة. </value>
+  </data>
+  <data name="Error.InvalidImage" xml:space="preserve">
+    <value>تعذر قراءة الصورة. تأكد من أنها صورة صالحة.</value>
+  </data>
+  <data name="Error.ReadImagePrefix" xml:space="preserve">
+    <value>تعذر قراءة الصورة. </value>
+  </data>
+  <data name="Error.ClipboardBusy" xml:space="preserve">
+    <value>تعذر الوصول إلى الحافظة. أغلق أي برنامج يستخدمها ثم حاول مجددًا.</value>
+  </data>
+  <data name="Error.PasteImagePrefix" xml:space="preserve">
+    <value>تعذر لصق الصورة. </value>
+  </data>
+  <data name="Error.CopyText" xml:space="preserve">
+    <value>تعذر النسخ إلى الحافظة. حاول مرة أخرى.</value>
+  </data>
+  <data name="Content.TypeLabel" xml:space="preserve">
+    <value>نوع المحتوى:</value>
+  </data>
+  <data name="ContentType.Text" xml:space="preserve">
+    <value>نص</value>
+  </data>
+  <data name="ContentType.Url" xml:space="preserve">
+    <value>رابط URL</value>
+  </data>
+  <data name="ContentType.Wifi" xml:space="preserve">
+    <value>شبكة Wi-Fi</value>
+  </data>
+  <data name="ContentType.Email" xml:space="preserve">
+    <value>بريد إلكتروني</value>
+  </data>
+  <data name="ContentType.Phone" xml:space="preserve">
+    <value>هاتف</value>
+  </data>
+  <data name="ContentType.Sms" xml:space="preserve">
+    <value>رسالة SMS</value>
+  </data>
+  <data name="ContentType.Geo" xml:space="preserve">
+    <value>موقع جغرافي</value>
+  </data>
+  <data name="ContentType.VCard" xml:space="preserve">
+    <value>بطاقة vCard</value>
+  </data>
+  <data name="Wifi.SecurityWpa" xml:space="preserve">
+    <value>WPA</value>
+  </data>
+  <data name="Wifi.SecurityWep" xml:space="preserve">
+    <value>WEP</value>
+  </data>
+  <data name="Wifi.SecurityNone" xml:space="preserve">
+    <value>بدون كلمة مرور</value>
+  </data>
+  <data name="Wifi.Hidden" xml:space="preserve">
+    <value>شبكة م&amp;خفية</value>
+  </data>
+  <data name="Field.Url" xml:space="preserve">
+    <value>الرابط:</value>
+  </data>
+  <data name="Field.Ssid" xml:space="preserve">
+    <value>اسم الشبكة:</value>
+  </data>
+  <data name="Field.Password" xml:space="preserve">
+    <value>كلمة المرور:</value>
+  </data>
+  <data name="Field.Security" xml:space="preserve">
+    <value>الحماية:</value>
+  </data>
+  <data name="Field.Hidden" xml:space="preserve">
+    <value>مخفي:</value>
+  </data>
+  <data name="Field.EmailAddress" xml:space="preserve">
+    <value>البريد:</value>
+  </data>
+  <data name="Field.Subject" xml:space="preserve">
+    <value>الموضوع:</value>
+  </data>
+  <data name="Field.Body" xml:space="preserve">
+    <value>النص:</value>
+  </data>
+  <data name="Field.PhoneNumber" xml:space="preserve">
+    <value>رقم الهاتف:</value>
+  </data>
+  <data name="Field.Message" xml:space="preserve">
+    <value>الرسالة:</value>
+  </data>
+  <data name="Field.Latitude" xml:space="preserve">
+    <value>خط العرض:</value>
+  </data>
+  <data name="Field.Longitude" xml:space="preserve">
+    <value>خط الطول:</value>
+  </data>
+  <data name="Field.FirstName" xml:space="preserve">
+    <value>الاسم الأول:</value>
+  </data>
+  <data name="Field.LastName" xml:space="preserve">
+    <value>اسم العائلة:</value>
+  </data>
+  <data name="Field.Organization" xml:space="preserve">
+    <value>المؤسسة:</value>
+  </data>
+  <data name="Field.Phone" xml:space="preserve">
+    <value>الهاتف:</value>
+  </data>
+  <data name="Field.Email" xml:space="preserve">
+    <value>البريد:</value>
+  </data>
+  <data name="Field.Website" xml:space="preserve">
+    <value>الموقع:</value>
+  </data>
+  <data name="Field.Street" xml:space="preserve">
+    <value>الشارع:</value>
+  </data>
+  <data name="Field.City" xml:space="preserve">
+    <value>المدينة:</value>
+  </data>
+  <data name="Field.Region" xml:space="preserve">
+    <value>المنطقة:</value>
+  </data>
+  <data name="Field.PostalCode" xml:space="preserve">
+    <value>الرمز البريدي:</value>
+  </data>
+  <data name="Field.Country" xml:space="preserve">
+    <value>الدولة:</value>
+  </data>
+  <data name="Validation.RequiredText" xml:space="preserve">
+    <value>أدخل نصًا أولًا.</value>
+  </data>
+  <data name="Validation.RequiredUrl" xml:space="preserve">
+    <value>أدخل رابطًا.</value>
+  </data>
+  <data name="Validation.RequiredWifi" xml:space="preserve">
+    <value>أدخل اسم الشبكة (SSID).</value>
+  </data>
+  <data name="Validation.RequiredEmail" xml:space="preserve">
+    <value>أدخل البريد الإلكتروني.</value>
+  </data>
+  <data name="Validation.RequiredPhone" xml:space="preserve">
+    <value>أدخل رقم الهاتف.</value>
+  </data>
+  <data name="Validation.RequiredSms" xml:space="preserve">
+    <value>أدخل رقم الهاتف.</value>
+  </data>
+  <data name="Validation.RequiredGeo" xml:space="preserve">
+    <value>أدخل خط العرض وخط الطول.</value>
+  </data>
+  <data name="Validation.RequiredVCard" xml:space="preserve">
+    <value>أدخل الاسم الأول أو اسم العائلة.</value>
+  </data>
+  <data name="Validation.RequiredDefault" xml:space="preserve">
+    <value>أدخل البيانات المطلوبة.</value>
+  </data>
+  <data name="Validation.EnterContent" xml:space="preserve">
+    <value>أدخل المحتوى المطلوب أولًا.</value>
+  </data>
+  <data name="Validation.GeoFormat" xml:space="preserve">
+    <value>أدخل خط العرض وخط الطول بأرقام صحيحة واستخدم النقطة العشرية، مثال: 30.0444</value>
+  </data>
+  <data name="Validation.VCardName" xml:space="preserve">
+    <value>أدخل الاسم الأول أو اسم العائلة.</value>
+  </data>
+  <data name="Validation.UrlInvalid" xml:space="preserve">
+    <value>أدخل رابطًا صالحًا يبدأ بـ http:// أو https://.</value>
+  </data>
+  <data name="Validation.EmailInvalid" xml:space="preserve">
+    <value>أدخل بريدًا إلكترونيًا صالحًا.</value>
+  </data>
+  <data name="Validation.InvalidText" xml:space="preserve">
+    <value>أدخل نصًا صالحًا.</value>
+  </data>
+  <data name="Validation.InvalidWifi" xml:space="preserve">
+    <value>تحقق من بيانات الشبكة.</value>
+  </data>
+  <data name="Validation.InvalidPhone" xml:space="preserve">
+    <value>أدخل رقم هاتف صالحًا.</value>
+  </data>
+  <data name="Validation.InvalidSms" xml:space="preserve">
+    <value>تحقق من رقم الهاتف والرسالة.</value>
+  </data>
+  <data name="Validation.InvalidGeo" xml:space="preserve">
+    <value>أدخل خط العرض وخط الطول بأرقام صحيحة.</value>
+  </data>
+  <data name="Validation.InvalidVCard" xml:space="preserve">
+    <value>تحقق من بيانات بطاقة vCard.</value>
+  </data>
+  <data name="Validation.InvalidData" xml:space="preserve">
+    <value>البيانات غير صالحة. تحقق من الحقول.</value>
+  </data>
+  <data name="Reader.Title" xml:space="preserve">
+    <value>قارئ الباركود</value>
+  </data>
+  <data name="Reader.Open" xml:space="preserve">
+    <value>&amp;فتح صورة...</value>
+  </data>
+  <data name="Reader.Paste" xml:space="preserve">
+    <value>&amp;لصق (Ctrl+V)</value>
+  </data>
+  <data name="Reader.Hint" xml:space="preserve">
+    <value>أفلت صورة QR هنا أو الصقها بـ Ctrl+V. تُقرأ كل رموز QR الموجودة في الصورة.</value>
+  </data>
+  <data name="Reader.ImageGroup" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="Reader.DropHint" xml:space="preserve">
+    <value>أفلت صورة QR هنا
+أو استخدم فتح / لصق</value>
+  </data>
+  <data name="Reader.Results" xml:space="preserve">
+    <value>النتائج</value>
+  </data>
+  <data name="Reader.ResultsCount" xml:space="preserve">
+    <value>النتائج ({0})</value>
+  </data>
+  <data name="Reader.ColumnText" xml:space="preserve">
+    <value>النص</value>
+  </data>
+  <data name="Reader.ColumnFormat" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Reader.NoFileInDrop" xml:space="preserve">
+    <value>لم يتم العثور على ملف في البيانات المُسقطة.</value>
+  </data>
+  <data name="Reader.UnsupportedDrop" xml:space="preserve">
+    <value>الملف ليس صورة مدعومة. استخدم PNG أو JPG أو BMP أو GIF أو WebP.</value>
+  </data>
+  <data name="Reader.UnsupportedFormat" xml:space="preserve">
+    <value>صيغة الملف غير مدعومة. استخدم PNG أو JPG أو BMP أو GIF أو WebP.</value>
+  </data>
+  <data name="Reader.OpenTitle" xml:space="preserve">
+    <value>اختيار صورة تحتوي على رمز QR</value>
+  </data>
+  <data name="Reader.FileFilter" xml:space="preserve">
+    <value>الصور المدعومة (*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Reader.NoQrFound" xml:space="preserve">
+    <value>لم يُعثر على رمز QR في {0}.</value>
+  </data>
+  <data name="Reader.CodesRead" xml:space="preserve">
+    <value>تمت قراءة {0} رمز من {1}.</value>
+  </data>
+  <data name="Reader.ClipboardSource" xml:space="preserve">
+    <value>الحافظة</value>
+  </data>
+  <data name="Reader.ClipboardNoImage" xml:space="preserve">
+    <value>الحافظة لا تحتوي على صورة.</value>
+  </data>
+  <data name="Reader.ClipboardImageFailed" xml:space="preserve">
+    <value>تعذر الحصول على صورة من الحافظة.</value>
+  </data>
+  <data name="Reader.TextCopied" xml:space="preserve">
+    <value>تم نسخ النص إلى الحافظة.</value>
+  </data>
+  <data name="Accessible.LanguageSelector" xml:space="preserve">
+    <value>لغة الواجهة</value>
+  </data>
+  <data name="Accessible.QrPreview" xml:space="preserve">
+    <value>معاينة رمز QR</value>
+  </data>
+  <data name="Accessible.LogoPreview" xml:space="preserve">
+    <value>معاينة اللوغو</value>
+  </data>
+  <data name="Accessible.ReaderPreview" xml:space="preserve">
+    <value>معاينة صورة QR</value>
+  </data>
+  <data name="Accessible.ResultsGrid" xml:space="preserve">
+    <value>نتائج قراءة رموز QR</value>
+  </data>
+  <data name="Accessible.ControlDescription" xml:space="preserve">
+    <value>استخدم Tab للتنقل بين العناصر وEnter أو Space للتفعيل.</value>
+  </data>
+</root>

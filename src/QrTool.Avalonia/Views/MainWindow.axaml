@@ -1,0 +1,460 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:QrTool.Avalonia.ViewModels"
+        xmlns:models="using:QrTool.Avalonia.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1180" d:DesignHeight="800"
+        x:Class="QrTool.Avalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/QRlogo.ico"
+        Title="{DynamicResource Main.Title}"
+        Width="1180" Height="800"
+        MinWidth="940" MinHeight="570"
+        Background="#F2F6F7">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid Margin="20" RowDefinitions="Auto,*,Auto" RowSpacing="14">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+                <TextBlock Text="{DynamicResource Main.Title}"
+                           FontSize="27"
+                           FontWeight="Bold"
+                           Foreground="#132E39" />
+                <TextBlock Text="{DynamicResource Main.Subtitle}"
+                           FontSize="13"
+                           Foreground="#516775" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{DynamicResource Main.LanguageLabel}"
+                           Classes="label" />
+                <ComboBox x:Name="LanguageCombo"
+                          Width="130"
+                          AutomationProperties.Name="{DynamicResource Accessible.LanguageSelector}"
+                          SelectionChanged="Language_SelectionChanged">
+                    <ComboBoxItem Content="{DynamicResource Language.English}" />
+                    <ComboBoxItem Content="{DynamicResource Language.Arabic}" />
+                </ComboBox>
+                <Button Content="{DynamicResource Main.ReadQr}"
+                        Classes="secondary"
+                        Click="OpenReader_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="1.1*,1*"
+              ColumnSpacing="18">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12" Margin="0,0,8,0">
+                    <Border Classes="panel">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="{DynamicResource Main.ContentSection}" Classes="section" />
+                            <ComboBox ItemsSource="{Binding ContentTypeOptions}"
+                                      SelectedIndex="{Binding SelectedKindIndex}"
+                                      HorizontalAlignment="Stretch"
+                                      AutomationProperties.Name="{DynamicResource Accessible.ContentType}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:LocalizedOption">
+                                        <TextBlock Text="{Binding Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsTextKind}">
+                                <TextBox Text="{Binding TextContent}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         Height="96"
+                                         PlaceholderText="{DynamicResource Placeholder.Text}"
+                                         AutomationProperties.Name="{DynamicResource Placeholder.Text}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsUrlKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Url}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Url}"
+                                             PlaceholderText="{DynamicResource Placeholder.Url}"
+                                             AutomationProperties.Name="{DynamicResource Field.Url}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsWifiKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Ssid}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding WifiSsid}"
+                                             AutomationProperties.Name="{DynamicResource Field.Ssid}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Password}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             PasswordChar="●"
+                                             Text="{Binding WifiPassword}"
+                                             AutomationProperties.Name="{DynamicResource Field.Password}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Security}" Classes="label" />
+                                    <ComboBox Grid.Column="1"
+                                              ItemsSource="{Binding WifiSecurityOptions}"
+                                              SelectedIndex="{Binding WifiSecurityIndex}"
+                                              AutomationProperties.Name="{DynamicResource Field.Security}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="models:LocalizedOption">
+                                                <TextBlock Text="{Binding Label}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </Grid>
+                                <CheckBox Content="{DynamicResource Wifi.Hidden}"
+                                          Foreground="#304855"
+                                          AutomationProperties.Name="{DynamicResource Wifi.Hidden}"
+                                          IsChecked="{Binding WifiHidden}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsEmailKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.EmailAddress}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding EmailAddress}"
+                                             AutomationProperties.Name="{DynamicResource Field.EmailAddress}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Subject}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding EmailSubject}"
+                                             AutomationProperties.Name="{DynamicResource Field.Subject}" />
+                                </Grid>
+                                <TextBlock Text="{DynamicResource Field.Body}" Classes="label" />
+                                <TextBox Text="{Binding EmailBody}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         Height="90"
+                                         AutomationProperties.Name="{DynamicResource Field.Body}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsPhoneKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.PhoneNumber}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding PhoneNumber}"
+                                             AutomationProperties.Name="{DynamicResource Field.PhoneNumber}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsSmsKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.PhoneNumber}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding SmsNumber}"
+                                             AutomationProperties.Name="{DynamicResource Field.PhoneNumber}" />
+                                </Grid>
+                                <TextBlock Text="{DynamicResource Field.Message}" Classes="label" />
+                                <TextBox Text="{Binding SmsMessage}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         Height="90"
+                                         AutomationProperties.Name="{DynamicResource Field.Message}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsGeoKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Latitude}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Latitude}"
+                                             PlaceholderText="{DynamicResource Placeholder.Latitude}"
+                                             AutomationProperties.Name="{DynamicResource Field.Latitude}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Longitude}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Longitude}"
+                                             PlaceholderText="{DynamicResource Placeholder.Longitude}"
+                                             AutomationProperties.Name="{DynamicResource Field.Longitude}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="8" IsVisible="{Binding IsVCardKind}">
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.FirstName}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding FirstName}"
+                                             AutomationProperties.Name="{DynamicResource Field.FirstName}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.LastName}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding LastName}"
+                                             AutomationProperties.Name="{DynamicResource Field.LastName}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Organization}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Organization}"
+                                             AutomationProperties.Name="{DynamicResource Field.Organization}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Phone}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding ContactPhone}"
+                                             AutomationProperties.Name="{DynamicResource Field.Phone}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.EmailAddress}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding ContactEmail}"
+                                             AutomationProperties.Name="{DynamicResource Field.EmailAddress}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Website}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding ContactUrl}"
+                                             AutomationProperties.Name="{DynamicResource Field.Website}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Street}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Street}"
+                                             AutomationProperties.Name="{DynamicResource Field.Street}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.City}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding City}"
+                                             AutomationProperties.Name="{DynamicResource Field.City}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Region}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Region}"
+                                             AutomationProperties.Name="{DynamicResource Field.Region}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.PostalCode}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding PostalCode}"
+                                             AutomationProperties.Name="{DynamicResource Field.PostalCode}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="135,*" ColumnSpacing="8">
+                                    <TextBlock Text="{DynamicResource Field.Country}" Classes="label" />
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Country}"
+                                             AutomationProperties.Name="{DynamicResource Field.Country}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding ValidationMessage}"
+                                       IsVisible="{Binding ValidationMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       Foreground="#AB3715"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       AutomationProperties.Name="{DynamicResource Accessible.Validation}"
+                                       AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{DynamicResource Main.ErrorCorrectionGroup}" Classes="section" />
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="20"
+                                        IsVisible="{Binding IsEccEnabled}">
+                                <RadioButton x:Name="EccL"
+                                             Content="L"
+                                             Foreground="#304855"
+                                             GroupName="Ecc"
+                                             Tag="L"
+                                             AutomationProperties.Name="{DynamicResource Accessible.EccL}"
+                                             IsCheckedChanged="Ecc_Checked" />
+                                <RadioButton x:Name="EccM"
+                                             Content="M"
+                                             Foreground="#304855"
+                                             GroupName="Ecc"
+                                             Tag="M"
+                                             AutomationProperties.Name="{DynamicResource Accessible.EccM}"
+                                             IsChecked="True"
+                                             IsCheckedChanged="Ecc_Checked" />
+                                <RadioButton x:Name="EccQ"
+                                             Content="Q"
+                                             Foreground="#304855"
+                                             GroupName="Ecc"
+                                             Tag="Q"
+                                             AutomationProperties.Name="{DynamicResource Accessible.EccQ}"
+                                             IsCheckedChanged="Ecc_Checked" />
+                                <RadioButton x:Name="EccH"
+                                             Content="H"
+                                             Foreground="#304855"
+                                             GroupName="Ecc"
+                                             Tag="H"
+                                             AutomationProperties.Name="{DynamicResource Accessible.EccH}"
+                                             IsCheckedChanged="Ecc_Checked" />
+                            </StackPanel>
+                            <TextBlock Text="{DynamicResource Main.EccLogoHint}"
+                                       Classes="hint"
+                                       IsVisible="{Binding IsLogoSelected}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{DynamicResource Main.ColorsSection}" Classes="section" />
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="8">
+                                <TextBlock Text="{DynamicResource Main.Foreground}" Classes="label" />
+                                <WrapPanel Grid.Column="1" ItemSpacing="8" LineSpacing="6">
+                                    <RadioButton x:Name="FgBlack"
+                                                 Content="{DynamicResource Color.Black}"
+                                                 Foreground="#304855"
+                                                 GroupName="Foreground"
+                                                 Tag="black"
+                                                 IsChecked="True"
+                                                 IsCheckedChanged="Foreground_Checked" />
+                                    <RadioButton x:Name="FgWhite"
+                                                 Content="{DynamicResource Color.White}"
+                                                 Foreground="#304855"
+                                                 GroupName="Foreground"
+                                                 Tag="white"
+                                                 IsCheckedChanged="Foreground_Checked" />
+                                    <RadioButton x:Name="FgCustom"
+                                                 Content="{DynamicResource Color.Custom}"
+                                                 Foreground="#304855"
+                                                 GroupName="Foreground"
+                                                 Tag="custom"
+                                                 IsCheckedChanged="Foreground_Checked" />
+                                    <Button Content="{DynamicResource Main.Pick}"
+                                            Click="ForegroundColor_Click" />
+                                    <Border Width="28"
+                                            Height="28"
+                                            Background="{Binding ForegroundBrush}"
+                                            BorderBrush="#CCCCCC"
+                                            BorderThickness="1"
+                                            CornerRadius="3"
+                                            VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Grid>
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="8">
+                                <TextBlock Text="{DynamicResource Main.Background}" Classes="label" />
+                                <WrapPanel Grid.Column="1" ItemSpacing="8" LineSpacing="6">
+                                    <RadioButton x:Name="BgWhite"
+                                                 Content="{DynamicResource Color.White}"
+                                                 Foreground="#304855"
+                                                 GroupName="Background"
+                                                 Tag="white"
+                                                 IsChecked="True"
+                                                 IsCheckedChanged="Background_Checked" />
+                                    <RadioButton x:Name="BgBlack"
+                                                 Content="{DynamicResource Color.Black}"
+                                                 Foreground="#304855"
+                                                 GroupName="Background"
+                                                 Tag="black"
+                                                 IsCheckedChanged="Background_Checked" />
+                                    <RadioButton x:Name="BgCustom"
+                                                 Content="{DynamicResource Color.Custom}"
+                                                 Foreground="#304855"
+                                                 GroupName="Background"
+                                                 Tag="custom"
+                                                 IsCheckedChanged="Background_Checked" />
+                                    <Button Content="{DynamicResource Main.Pick}"
+                                            Click="BackgroundColor_Click" />
+                                    <Border Width="28"
+                                            Height="28"
+                                            Background="{Binding BackgroundBrush}"
+                                            BorderBrush="#CCCCCC"
+                                            BorderThickness="1"
+                                            CornerRadius="3"
+                                            VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </Grid>
+                            <CheckBox Content="{DynamicResource Main.QuietZone}"
+                                      Foreground="#304855"
+                                      AutomationProperties.Name="{DynamicResource Accessible.QuietZone}"
+                                      IsChecked="{Binding QuietZone}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="panel">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{DynamicResource Main.CenterLogo}" Classes="section" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border IsVisible="{Binding IsLogoSelected}" Width="52"
+                                        Height="52"
+                                        Background="White"
+                                        BorderBrush="#D0D0D0"
+                                        BorderThickness="1"
+                                        CornerRadius="4">
+                                    <Image Source="{Binding LogoPreview}"
+                                           Stretch="Uniform"
+                                           AutomationProperties.Name="{DynamicResource Accessible.LogoPreview}" />
+                                </Border>
+                                <Button Content="{Binding ChooseLogoText}"
+                                        Click="ChooseLogo_Click" />
+                                <Button Content="{DynamicResource Main.Remove}"
+                                        IsVisible="{Binding IsLogoSelected}"
+                                        Click="RemoveLogo_Click" />
+                            </StackPanel>
+                            <Grid IsVisible="{Binding IsLogoSelected}" ColumnDefinitions="130,*" ColumnSpacing="8">
+                                <TextBlock Text="{Binding LogoSizeLabel}" Classes="label" />
+                                <Slider Grid.Column="1"
+                                        Minimum="10"
+                                        Maximum="25"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"
+                                        Value="{Binding LogoSize}"
+                                        IsEnabled="{Binding IsLogoSelected}"
+                                        AutomationProperties.Name="{DynamicResource Accessible.LogoSize}" />
+                            </Grid>
+                            <TextBlock IsVisible="{Binding IsLogoSelected}" Text="{DynamicResource Main.LogoHint}"
+                                       Classes="hint" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Column="1" Classes="panel" Padding="22">
+                <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{DynamicResource Main.PreviewSection}" Classes="section" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="{DynamicResource Main.GenerateButton}"
+                                Classes="secondary" Command="{Binding GenerateCommand}" />
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <TextBlock Text="{DynamicResource Main.EmptyPreview}" Classes="hint"
+                                   TextAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !Preview}" />
+                        <Image Source="{Binding Preview}" Stretch="Uniform"
+                               RenderOptions.BitmapInterpolationMode="None"
+                               AutomationProperties.Name="{DynamicResource Accessible.QrPreview}" />
+                    </Grid>
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                        <TextBlock Text="{DynamicResource Main.ExportSizeLabel}" Classes="label" />
+                        <ComboBox Grid.Column="1" Width="110" ItemsSource="{Binding ExportSizes}"
+                                  SelectedIndex="{Binding ExportSizeIndex}"
+                                  AutomationProperties.Name="{DynamicResource Accessible.PngSize}" />
+                    </Grid>
+                    <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Content="{DynamicResource Main.ExportPng}" Classes="primary"
+                                HorizontalAlignment="Stretch" Click="ExportPng_Click" />
+                        <Button Grid.Column="1" Content="{DynamicResource Main.ExportSvg}" Classes="secondary"
+                                HorizontalAlignment="Stretch" Click="ExportSvg_Click" />
+                        <Button Grid.Column="2" Content="{DynamicResource Main.CopyImage}" Classes="secondary"
+                                HorizontalAlignment="Stretch" Click="CopyImage_Click" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock Text="{Binding Status}" Foreground="{Binding StatusBrush}"
+                       FontWeight="SemiBold" TextWrapping="Wrap"
+                       AutomationProperties.Name="{DynamicResource Accessible.Status}"
+                       AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Grid.Column="1" Text="{DynamicResource Main.Shortcuts}" Classes="hint" />
+        </Grid>
+    </Grid>
+</Window>

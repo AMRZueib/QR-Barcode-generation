@@ -1,0 +1,98 @@
+# Visual Studio / .NET
+## Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+
+## ReSharper / Rider / Visual Studio Code
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.vscode/
+.idea/
+
+## NuGet
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Test results and coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage*.json
+coverage*.xml
+coverage*.info
+
+## Windows / Office temp files
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+*.pidb
+*.svclog
+*.scc
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Publish output
+publish/
+[Pp]ublished/
+*.pubxml
+*.pubxml.user
+*.publishproj
+
+## Misc
+*.cache
+*.ilk
+*.meta
+*.obj
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tlog
+*.svclog
+*.ncb
+*.opensdf
+*.sdf
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.bak
+*.gho
+*.ori
+*.orig

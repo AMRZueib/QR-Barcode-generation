@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.Ready" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common.SaveCancelled" xml:space="preserve">
+    <value>Save cancelled.</value>
+  </data>
+  <data name="Common.ImageFilter" xml:space="preserve">
+    <value>Image files</value>
+  </data>
+  <data name="Common.PngImage" xml:space="preserve">
+    <value>PNG image</value>
+  </data>
+  <data name="Common.SvgImage" xml:space="preserve">
+    <value>SVG image</value>
+  </data>
+  <data name="App.Title" xml:space="preserve">
+    <value>QR Code Generator</value>
+  </data>
+  <data name="Main.Title" xml:space="preserve">
+    <value>QR Code Generator</value>
+  </data>
+  <data name="Main.Subtitle" xml:space="preserve">
+    <value>Create and read QR codes offline</value>
+  </data>
+  <data name="Main.ReadQr" xml:space="preserve">
+    <value>Open reader</value>
+  </data>
+  <data name="Main.LanguageLabel" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="Language.English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language.Arabic" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="Main.ContentSection" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Main.ErrorCorrectionGroup" xml:space="preserve">
+    <value>Error correction</value>
+  </data>
+  <data name="Main.ColorsSection" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="Main.PreviewSection" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Main.LogoGroup" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Main.CenterLogo" xml:space="preserve">
+    <value>Center logo</value>
+  </data>
+  <data name="Main.Foreground" xml:space="preserve">
+    <value>Foreground:</value>
+  </data>
+  <data name="Main.Background" xml:space="preserve">
+    <value>Background:</value>
+  </data>
+  <data name="Main.Pick" xml:space="preserve">
+    <value>Pick...</value>
+  </data>
+  <data name="Color.Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Color.White" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="Color.Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Main.QuietZone" xml:space="preserve">
+    <value>Quiet zone (recommended)</value>
+  </data>
+  <data name="Main.EccLogoHint" xml:space="preserve">
+    <value>A logo forces level H.</value>
+  </data>
+  <data name="Main.ChooseLogo" xml:space="preserve">
+    <value>Choose logo...</value>
+  </data>
+  <data name="Main.ChangeLogo" xml:space="preserve">
+    <value>Change logo...</value>
+  </data>
+  <data name="Main.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Main.LogoHint" xml:space="preserve">
+    <value>The logo is centered with padding and limited to 10–25% of the QR side. If it hides too much, generation falls back to a QR without the logo.</value>
+  </data>
+  <data name="Logo.SizeFormat" xml:space="preserve">
+    <value>Logo size: {0}%</value>
+  </data>
+  <data name="Main.ExportSizeLabel" xml:space="preserve">
+    <value>PNG size (px):</value>
+  </data>
+  <data name="Main.ExportPng" xml:space="preserve">
+    <value>Export PNG</value>
+  </data>
+  <data name="Main.ExportSvg" xml:space="preserve">
+    <value>Export SVG</value>
+  </data>
+  <data name="Main.CopyImage" xml:space="preserve">
+    <value>Copy image</value>
+  </data>
+  <data name="Main.GenerateButton" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Main.Shortcuts" xml:space="preserve">
+    <value>Ctrl+Enter: generate  ·  Ctrl+S: export PNG</value>
+  </data>
+  <data name="ContentType.Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="ContentType.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="ContentType.Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="ContentType.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ContentType.Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="ContentType.Sms" xml:space="preserve">
+    <value>SMS</value>
+  </data>
+  <data name="ContentType.Geo" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="ContentType.VCard" xml:space="preserve">
+    <value>vCard</value>
+  </data>
+  <data name="Wifi.SecurityWpa2" xml:space="preserve">
+    <value>WPA/WPA2</value>
+  </data>
+  <data name="Wifi.SecurityWep" xml:space="preserve">
+    <value>WEP</value>
+  </data>
+  <data name="Wifi.SecurityNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Wifi.Hidden" xml:space="preserve">
+    <value>Hidden network</value>
+  </data>
+  <data name="Field.Url" xml:space="preserve">
+    <value>URL:</value>
+  </data>
+  <data name="Field.Ssid" xml:space="preserve">
+    <value>Network name:</value>
+  </data>
+  <data name="Field.Password" xml:space="preserve">
+    <value>Password:</value>
+  </data>
+  <data name="Field.Security" xml:space="preserve">
+    <value>Security:</value>
+  </data>
+  <data name="Field.EmailAddress" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="Field.Subject" xml:space="preserve">
+    <value>Subject:</value>
+  </data>
+  <data name="Field.Body" xml:space="preserve">
+    <value>Body:</value>
+  </data>
+  <data name="Field.PhoneNumber" xml:space="preserve">
+    <value>Phone number:</value>
+  </data>
+  <data name="Field.Message" xml:space="preserve">
+    <value>Message:</value>
+  </data>
+  <data name="Field.Latitude" xml:space="preserve">
+    <value>Latitude:</value>
+  </data>
+  <data name="Field.Longitude" xml:space="preserve">
+    <value>Longitude:</value>
+  </data>
+  <data name="Field.FirstName" xml:space="preserve">
+    <value>First name:</value>
+  </data>
+  <data name="Field.LastName" xml:space="preserve">
+    <value>Last name:</value>
+  </data>
+  <data name="Field.Organization" xml:space="preserve">
+    <value>Organization:</value>
+  </data>
+  <data name="Field.Phone" xml:space="preserve">
+    <value>Phone:</value>
+  </data>
+  <data name="Field.Email" xml:space="preserve">
+    <value>Email:</value>
+  </data>
+  <data name="Field.Website" xml:space="preserve">
+    <value>Website:</value>
+  </data>
+  <data name="Field.Street" xml:space="preserve">
+    <value>Street:</value>
+  </data>
+  <data name="Field.City" xml:space="preserve">
+    <value>City:</value>
+  </data>
+  <data name="Field.Region" xml:space="preserve">
+    <value>Region:</value>
+  </data>
+  <data name="Field.PostalCode" xml:space="preserve">
+    <value>Postal code:</value>
+  </data>
+  <data name="Field.Country" xml:space="preserve">
+    <value>Country:</value>
+  </data>
+  <data name="Placeholder.Text" xml:space="preserve">
+    <value>Type the text to encode</value>
+  </data>
+  <data name="Placeholder.Url" xml:space="preserve">
+    <value>example.com</value>
+  </data>
+  <data name="Placeholder.Latitude" xml:space="preserve">
+    <value>24.7136</value>
+  </data>
+  <data name="Placeholder.Longitude" xml:space="preserve">
+    <value>46.6753</value>
+  </data>
+  <data name="Logo.FileDialogTitle" xml:space="preserve">
+    <value>Choose logo image</value>
+  </data>
+  <data name="Status.LogoSelected" xml:space="preserve">
+    <value>Logo selected. Level H will be used automatically.</value>
+  </data>
+  <data name="Status.LogoRemoved" xml:space="preserve">
+    <value>Logo removed.</value>
+  </data>
+  <data name="Status.Generated" xml:space="preserve">
+    <value>QR code generated.</value>
+  </data>
+  <data name="Status.GeneratedWithLogo" xml:space="preserve">
+    <value>QR code generated with a {0}% logo.</value>
+  </data>
+  <data name="Status.PngSaved" xml:space="preserve">
+    <value>Saved {0}×{0} PNG: {1}</value>
+  </data>
+  <data name="Status.SvgSaved" xml:space="preserve">
+    <value>Saved SVG: {0}</value>
+  </data>
+  <data name="Status.ImageCopied" xml:space="preserve">
+    <value>QR image copied to the clipboard.</value>
+  </data>
+  <data name="Status.LowContrast" xml:space="preserve">
+    <value>Warning: the foreground and background colors have low contrast and may not scan.</value>
+  </data>
+  <data name="Messages.LogoFallback" xml:space="preserve">
+    <value>The logo could not be applied safely, so a logo-free code was generated. Try a smaller size or shorter text.</value>
+  </data>
+  <data name="Error.GeneratePrefix" xml:space="preserve">
+    <value>Generation failed: </value>
+  </data>
+  <data name="Error.SavePngPrefix" xml:space="preserve">
+    <value>PNG export failed: </value>
+  </data>
+  <data name="Error.SaveSvgPrefix" xml:space="preserve">
+    <value>SVG export failed: </value>
+  </data>
+  <data name="Error.CopyImagePrefix" xml:space="preserve">
+    <value>Copy failed: </value>
+  </data>
+  <data name="Error.LoadLogoPrefix" xml:space="preserve">
+    <value>Logo could not be loaded: </value>
+  </data>
+  <data name="Error.OpenImagePrefix" xml:space="preserve">
+    <value>Could not open the image: </value>
+  </data>
+  <data name="Error.ReadImagePrefix" xml:space="preserve">
+    <value>Could not read the image: </value>
+  </data>
+  <data name="Error.PasteImagePrefix" xml:space="preserve">
+    <value>Could not paste the image: </value>
+  </data>
+  <data name="Error.ClipboardUnavailable" xml:space="preserve">
+    <value>The clipboard is not available on this platform.</value>
+  </data>
+  <data name="Error.ClipboardBusy" xml:space="preserve">
+    <value>Could not access the clipboard. Close any app using it and try again.</value>
+  </data>
+  <data name="Error.FileNotFound" xml:space="preserve">
+    <value>The selected file was not found.</value>
+  </data>
+  <data name="Error.NoPermission" xml:space="preserve">
+    <value>You do not have permission to access this file.</value>
+  </data>
+  <data name="Error.FileAccess" xml:space="preserve">
+    <value>The file could not be read or written.</value>
+  </data>
+  <data name="Error.InvalidData" xml:space="preserve">
+    <value>The data is not valid for this operation.</value>
+  </data>
+  <data name="Error.Unexpected" xml:space="preserve">
+    <value>An unexpected error occurred.</value>
+  </data>
+  <data name="Error.InvalidImage" xml:space="preserve">
+    <value>The selected file is not a valid image.</value>
+  </data>
+  <data name="Validation.RequiredText" xml:space="preserve">
+    <value>Enter the text to encode.</value>
+  </data>
+  <data name="Validation.RequiredUrl" xml:space="preserve">
+    <value>Enter a URL.</value>
+  </data>
+  <data name="Validation.RequiredWifi" xml:space="preserve">
+    <value>Enter the Wi-Fi network name or password.</value>
+  </data>
+  <data name="Validation.RequiredEmail" xml:space="preserve">
+    <value>Enter an email address, subject, or body.</value>
+  </data>
+  <data name="Validation.RequiredPhone" xml:space="preserve">
+    <value>Enter a phone number.</value>
+  </data>
+  <data name="Validation.RequiredSms" xml:space="preserve">
+    <value>Enter a phone number or message.</value>
+  </data>
+  <data name="Validation.RequiredGeo" xml:space="preserve">
+    <value>Enter a latitude and longitude.</value>
+  </data>
+  <data name="Validation.RequiredVCard" xml:space="preserve">
+    <value>Enter at least a first or last name.</value>
+  </data>
+  <data name="Validation.RequiredDefault" xml:space="preserve">
+    <value>Enter the content to encode.</value>
+  </data>
+  <data name="Validation.InvalidText" xml:space="preserve">
+    <value>Enter a valid text value.</value>
+  </data>
+  <data name="Validation.InvalidUrl" xml:space="preserve">
+    <value>Enter a valid URL starting with http:// or https://.</value>
+  </data>
+  <data name="Validation.InvalidWifi" xml:space="preserve">
+    <value>Check the network data.</value>
+  </data>
+  <data name="Validation.InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Validation.InvalidPhone" xml:space="preserve">
+    <value>Enter a valid phone number.</value>
+  </data>
+  <data name="Validation.InvalidSms" xml:space="preserve">
+    <value>Check the phone number and message.</value>
+  </data>
+  <data name="Validation.InvalidGeo" xml:space="preserve">
+    <value>Latitude and longitude must be numbers.</value>
+  </data>
+  <data name="Validation.InvalidVCard" xml:space="preserve">
+    <value>A vCard needs at least a first or last name.</value>
+  </data>
+  <data name="Validation.InvalidData" xml:space="preserve">
+    <value>The data is not valid. Check the fields.</value>
+  </data>
+  <data name="Reader.Title" xml:space="preserve">
+    <value>QR Reader</value>
+  </data>
+  <data name="Reader.Hint" xml:space="preserve">
+    <value>Open an image, drop it here, or paste with Ctrl+V. Multiple QR codes are supported.</value>
+  </data>
+  <data name="Reader.OpenButton" xml:space="preserve">
+    <value>Open image...</value>
+  </data>
+  <data name="Reader.PasteButton" xml:space="preserve">
+    <value>Paste image</value>
+  </data>
+  <data name="Reader.ClearButton" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Reader.CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Reader.DropHint" xml:space="preserve">
+    <value>Drop an image here
+or use Open image / Ctrl+V</value>
+  </data>
+  <data name="Reader.OpenTitle" xml:space="preserve">
+    <value>Open an image with QR codes</value>
+  </data>
+  <data name="Reader.Results" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="Reader.ResultsCount" xml:space="preserve">
+    <value>Results ({0})</value>
+  </data>
+  <data name="Reader.NoResults" xml:space="preserve">
+    <value>No QR codes found yet.</value>
+  </data>
+  <data name="Reader.Ready" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="Reader.UnsupportedFormat" xml:space="preserve">
+    <value>Unsupported image format. Use PNG, JPG, BMP, GIF, or WebP.</value>
+  </data>
+  <data name="Reader.InvalidImage" xml:space="preserve">
+    <value>The selected file is not a valid image.</value>
+  </data>
+  <data name="Reader.NoQrFound" xml:space="preserve">
+    <value>No QR code was found in {0}.</value>
+  </data>
+  <data name="Reader.CodesRead" xml:space="preserve">
+    <value>Read {0} QR code(s) from {1}.</value>
+  </data>
+  <data name="Reader.ClipboardSource" xml:space="preserve">
+    <value>the clipboard</value>
+  </data>
+  <data name="Reader.ClipboardNoImage" xml:space="preserve">
+    <value>The clipboard does not contain an image.</value>
+  </data>
+  <data name="Reader.TextCopied" xml:space="preserve">
+    <value>Text copied to the clipboard.</value>
+  </data>
+  <data name="Reader.CopyFailedPrefix" xml:space="preserve">
+    <value>Could not copy the text: </value>
+  </data>
+  <data name="Reader.NoFileInDrop" xml:space="preserve">
+    <value>The drop did not contain a file.</value>
+  </data>
+  <data name="Reader.UnsupportedDrop" xml:space="preserve">
+    <value>The file is not a supported image. Use PNG, JPG, BMP, GIF, or WebP.</value>
+  </data>
+  <data name="Reader.Shortcuts" xml:space="preserve">
+    <value>Ctrl+O: open  ·  Ctrl+V: paste  ·  Esc: close</value>
+  </data>
+  <data name="ColorPicker.Title" xml:space="preserve">
+    <value>Choose a color</value>
+  </data>
+  <data name="ColorPicker.Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ColorPicker.Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ColorPicker.Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ColorPicker.Hex" xml:space="preserve">
+    <value>Hex</value>
+  </data>
+  <data name="ColorPicker.RedChannel" xml:space="preserve">
+    <value>Red channel</value>
+  </data>
+  <data name="ColorPicker.GreenChannel" xml:space="preserve">
+    <value>Green channel</value>
+  </data>
+  <data name="ColorPicker.BlueChannel" xml:space="preserve">
+    <value>Blue channel</value>
+  </data>
+  <data name="ColorPicker.HexValue" xml:space="preserve">
+    <value>Hex color value</value>
+  </data>
+  <data name="SavePngTitle" xml:space="preserve">
+    <value>Save QR PNG</value>
+  </data>
+  <data name="SaveSvgTitle" xml:space="preserve">
+    <value>Save QR SVG</value>
+  </data>
+  <data name="Accessible.ControlDescription" xml:space="preserve">
+    <value>Use Tab to move between controls and Enter or Space to activate.</value>
+  </data>
+  <data name="Accessible.LanguageSelector" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="Accessible.ContentType" xml:space="preserve">
+    <value>Content type</value>
+  </data>
+  <data name="Accessible.Ecc" xml:space="preserve">
+    <value>Error correction level</value>
+  </data>
+  <data name="Accessible.EccL" xml:space="preserve">
+    <value>Error correction level L</value>
+  </data>
+  <data name="Accessible.EccM" xml:space="preserve">
+    <value>Error correction level M</value>
+  </data>
+  <data name="Accessible.EccQ" xml:space="preserve">
+    <value>Error correction level Q</value>
+  </data>
+  <data name="Accessible.EccH" xml:space="preserve">
+    <value>Error correction level H</value>
+  </data>
+  <data name="Accessible.ForegroundColor" xml:space="preserve">
+    <value>QR foreground color</value>
+  </data>
+  <data name="Accessible.BackgroundColor" xml:space="preserve">
+    <value>QR background color</value>
+  </data>
+  <data name="Accessible.QuietZone" xml:space="preserve">
+    <value>Include quiet zone</value>
+  </data>
+  <data name="Accessible.LogoSize" xml:space="preserve">
+    <value>Logo size percentage</value>
+  </data>
+  <data name="Accessible.PngSize" xml:space="preserve">
+    <value>PNG export size</value>
+  </data>
+  <data name="Accessible.QrPreview" xml:space="preserve">
+    <value>QR code preview</value>
+  </data>
+  <data name="Accessible.LogoPreview" xml:space="preserve">
+    <value>Logo preview</value>
+  </data>
+  <data name="Accessible.ReaderPreview" xml:space="preserve">
+    <value>QR image preview</value>
+  </data>
+  <data name="Accessible.ResultsGrid" xml:space="preserve">
+    <value>QR reading results</value>
+  </data>
+  <data name="Accessible.Validation" xml:space="preserve">
+    <value>Validation message</value>
+  </data>
+  <data name="Accessible.ColorPreview" xml:space="preserve">
+    <value>Color preview</value>
+  </data>
+  <data name="Accessible.Status" xml:space="preserve">
+    <value>Status message</value>
+  </data>
+  <data name="Main.EmptyPreview" xml:space="preserve">
+    <value>Enter valid content to preview your code</value>
+  </data>
+</root>
