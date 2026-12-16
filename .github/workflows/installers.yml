@@ -61,7 +61,12 @@ jobs:
           path: installers
       - name: Install, test and remove on Fedora
         run: |
-          docker run --rm -v "$PWD/installers:/packages:ro" fedora:latest bash -ec '
+          image=registry.fedoraproject.org/fedora:latest
+          if ! docker pull "$image"; then
+            image=docker.io/library/fedora:latest
+            docker pull "$image"
+          fi
+          docker run --rm -v "$PWD/installers:/packages:ro" "$image" bash -ec '
             dnf install -y /packages/*.rpm
             qrtool --smoke /tmp/installed-check
             cat /tmp/installed-check/spike-ok.txt
