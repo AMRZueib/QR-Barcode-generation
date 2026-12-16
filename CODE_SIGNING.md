@@ -1,5 +1,9 @@
 # Code signing policy
 
+## Android public beta
+
+GitHub beta APKs use a dedicated signing key and the package `io.github.amrzueib.qrtool.beta`. The certificate SHA-256 fingerprint is `e902bf92e778c83cea7560e13e0527b7f5d6278fd4e18abb1277b459bd1a108c`. Check the certificate with `apksigner verify --print-certs`. The checksum file in each beta release covers the APK itself.
+
 ## Current status
 
 The public Windows downloads through **v1.0.1** are unsigned. No SignPath approval or certificate is claimed. Android development builds use a test key and a separate application ID. The Android release build is unsigned for packaging by F-Droid. It is outside the Windows signing process.

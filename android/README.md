@@ -1,5 +1,9 @@
 # QR Tool for Android
 
+**[Download QR Tool Beta for Android 8+ (APK)](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-1/QR-Tool-1.1.0-beta.1.apk)** · [Checksums and release notes](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-1) · [Send feedback](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md)
+
+The public beta has its own app ID and [signing certificate](../CODE_SIGNING.md). It can coexist with the local debug app and a future F-Droid installation. Use sample data when reporting problems on GitHub.
+
 <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="260" alt="Custom logo and PNG output"> <img src="../fastlane/metadata/android/ar/images/phoneScreenshots/2.png" width="260" alt="Arabic reader and editor">
 
 The native Android client works offline on Android 8.0 and newer. It uses Java, CameraX, AndroidX and ZXing Core. No Google Play Services, API keys or .NET workload are required. The older .NET preview in `src/QrTool.Android` is retained for reference.
@@ -24,6 +28,7 @@ gradle -p android :app:testDebugUnitTest :app:lintRelease :app:assembleDebug :ap
 ```
 
 - Local test build — `android/app/build/outputs/apk/debug/app-debug.apk` uses a local debug key and the separate ID `io.github.amrzueib.qrtool.dev`.
+- Public beta — `gradle -p android :app:assembleBeta` creates an unsigned, non-debuggable APK under `android/app/build/outputs/apk/beta/`. Sign it separately with the beta key for GitHub distribution.
 - Unsigned release — `android/app/build/outputs/apk/release/app-release-unsigned.apk` uses `io.github.amrzueib.qrtool`. Do not install or upload the debug build as a production release.
 
 ## Device checks

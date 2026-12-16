@@ -2,7 +2,7 @@ name: Android
 on:
   push:
     branches: [main]
-    tags: ['android-v*']
+    tags: ['android-v*', 'android-beta-*']
     paths: ['android/**', 'fastlane/**', '.github/workflows/android.yml']
   pull_request:
     paths: ['android/**', 'fastlane/**', '.github/workflows/android.yml']
@@ -34,11 +34,16 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-9.3.1/bin" >> "$GITHUB_PATH"
       - name: Test, lint and build unsigned APK
-        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintRelease :app:assembleRelease
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintRelease :app:assembleRelease :app:assembleBeta
       - name: Check permissions and alignment
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
           tools="$ANDROID_HOME/build-tools/36.0.0"
+          beta=app/build/outputs/apk/beta/app-beta-unsigned.apk
+          "$tools/zipalign" -c -P 16 4 "$beta"
+          "$tools/aapt" dump badging "$beta" > beta.txt
+          grep -F "package: name='io.github.amrzueib.qrtool.beta'" beta.txt
+          if grep -q 'application-debuggable' beta.txt; then exit 1; fi
           "$tools/zipalign" -c -P 16 4 "$apk"
           "$tools/aapt" dump permissions "$apk" > permissions.txt
           cat permissions.txt
