@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=QR Code Generator and Reader
+Name[ar]=مولّد وقارئ رموز QR
+Comment=Create QR codes and read them from images offline
+Comment[ar]=أنشئ رموز QR واقرأها من الصور دون اتصال بالإنترنت
+Exec=qrtool
+Icon=qrtool
+Terminal=false
+Categories=Utility;
+Keywords=QR;barcode;generator;reader;
+Keywords[ar]=رمز;باركود;توليد;قراءة;

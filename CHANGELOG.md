@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1]
+
+### Desktop installers
+
+- **Windows x64** — Open `QrTool-1.0.1-win-x64-Setup.exe` for English or Arabic setup, a Start menu shortcut and optional desktop shortcut. No administrator rights required.
+- **Debian / Ubuntu x64** — Run `sudo apt install ./qrtool_1.0.1_amd64.deb` from the download folder.
+- **Fedora x64** — Run `sudo dnf install ./qrtool-1.0.1-1.x86_64.rpm` from the download folder.
+- Portable ZIPs remain available, including both macOS builds and classic WinForms. Downloads are unsigned. Check file hashes against `SHA256SUMS.txt`.
+
+للتثبيت على ويندوز، افتح ملف Setup واختر العربية. لمستخدمي لينكس، اختر حزمة DEB لأوبونتو وديبيان أو RPM لفيدورا. تتضمن الحزم بيئة التشغيل.
+
 ## [1.0.0]
 
 The original Windows project now has an offline desktop client for Windows, Linux and macOS. WinForms remains available for compatibility.

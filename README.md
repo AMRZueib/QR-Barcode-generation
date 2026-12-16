@@ -8,7 +8,21 @@ Create and read QR codes offline on Windows, Linux and macOS. Choose a content t
 
 ## Get the desktop app
 
-Choose the ZIP matching your system on the [releases page](https://github.com/AMRZueib/QR-Barcode-generation/releases). If no release is listed yet, [build from source](#build-from-source). The archives include .NET. Extract the ZIP before starting the app.
+Download the installer for your system from the [latest release](https://github.com/AMRZueib/QR-Barcode-generation/releases/latest). The app includes .NET. All three installers target x64.
+
+| Platform | Install from your downloads folder | Uninstall |
+| --- | --- | --- |
+| Windows | Run `QrTool-1.0.1-win-x64-Setup.exe` and select English or Arabic | Settings → Apps → Installed apps |
+| Ubuntu / Debian | `sudo apt install ./qrtool_1.0.1_amd64.deb` | `sudo apt remove qrtool` |
+| Fedora | `sudo dnf install ./qrtool-1.0.1-1.x86_64.rpm` | `sudo dnf remove qrtool` |
+
+Windows setup installs for your account and adds a Start menu entry. A desktop shortcut is optional. Linux users can open the app from the applications menu or run `qrtool`. Close the app before upgrading. Uninstalling preserves your language preference.
+
+The installers are unsigned. Windows may show an unknown publisher warning. Compare the file's SHA-256 hash with `SHA256SUMS.txt` from the release to check the download.
+
+### Portable editions
+
+Extract the ZIP matching your system before starting the app.
 
 | System | Archive suffix | Start |
 | --- | --- | --- |

@@ -11,7 +11,7 @@
     <StartupObject>barcode_Form.Program</StartupObject>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <ApplicationIcon>QRlogo.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <AssemblyTitle>barcode Form</AssemblyTitle>
     <Product>barcode Form</Product>
     <Copyright>Copyright © 2022</Copyright>

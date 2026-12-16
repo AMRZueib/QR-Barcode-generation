@@ -1,0 +1,85 @@
+name: Desktop installers
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      prefix:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.prefix }}-win-x64
+          path: downloads
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.prefix }}-linux-x64
+          path: downloads
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nsis rpm rpm2cpio cpio desktop-file-utils
+      - name: Build installers from tested portable archives
+        run: |
+          unzip -q "downloads/QR-Barcode-generation-$VERSION-win-x64.zip" -d win
+          unzip -q "downloads/QR-Barcode-generation-$VERSION-linux-x64.zip" -d linux
+          bash packaging/linux.sh "$VERSION" linux/QrTool.Avalonia installers
+          makensis -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" -DSOURCE="$PWD/win" -DDEST="$PWD/installers" packaging/windows.nsi
+      - name: Install, test and remove on Ubuntu
+        run: |
+          sudo apt-get install -y ./installers/*.deb
+          qrtool --smoke installed-check
+          cat installed-check/spike-ok.txt
+          sudo apt-get remove -y qrtool
+          test ! -e /usr/bin/qrtool
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.prefix }}-installers
+          path: installers/*
+          if-no-files-found: error
+
+  fedora:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.prefix }}-installers
+          path: installers
+      - name: Install, test and remove on Fedora
+        run: |
+          docker run --rm -v "$PWD/installers:/packages:ro" fedora:latest bash -ec '
+            dnf install -y /packages/*.rpm
+            qrtool --smoke /tmp/installed-check
+            cat /tmp/installed-check/spike-ok.txt
+            dnf remove -y qrtool
+            test ! -e /usr/bin/qrtool'
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.prefix }}-installers
+          path: installers
+      - name: Test Windows setup and removal
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          ./packaging/test-windows.ps1 -Installer (Resolve-Path "installers/QrTool-$env:VERSION-win-x64-Setup.exe") -Version $env:VERSION

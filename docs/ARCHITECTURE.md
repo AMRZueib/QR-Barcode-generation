@@ -188,7 +188,7 @@ the window. Preview bitmaps are disposed on replacement, clear, and close.
 - The default client is Avalonia on .NET 10. Both clients share Core. WinForms is maintained for compatibility and critical fixes on Windows.
 - The Avalonia editor invalidates old images immediately, then waits 350 ms before regenerating. A fixed preview and export area sits beside the scrolling settings. The reader and generator use the same light theme.
 - CI builds and tests the solution on Windows, tests Core and Avalonia on Linux, and publishes and exercises self-contained binaries on Windows, Linux and Apple silicon. The smoke path exercises generation, decoding and export without opening a window.
-- A version tag such as `v1.0.0` builds four desktop ZIPs (Windows x64, Linux x64 and both macOS architectures) and a classic Windows x64 ZIP. The Intel Mac binary is cross-published. Only the final job gets release write permission. It attaches the archives and matching changelog entry.
+- A version tag such as `v1.0.0` builds four desktop ZIPs (Windows x64, Linux x64 and both macOS architectures) and a classic Windows x64 ZIP. The Intel Mac binary is cross-published. Only the final job gets release write permission. The reusable installers workflow builds per-user Windows setup and Debian and Fedora packages from the tested archives. It checks installation and removal on each platform. The release job attaches the archives, installers, SHA-256 checksums and matching changelog entry.
 - `.github/dependabot.yml` opens grouped weekly pull requests for NuGet and GitHub Actions updates.
 - No `global.json` is committed; CI uses the latest `10.0.x` SDK line, matching the project's
   target framework.

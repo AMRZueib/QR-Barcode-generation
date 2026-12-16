@@ -144,11 +144,18 @@ jobs:
           path: QR-Barcode-generation-${{ needs.version.outputs.version }}-winforms-win-x64.zip
           if-no-files-found: error
 
+  installers:
+    needs: [version, publish]
+    uses: ./.github/workflows/installers.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      prefix: release
+
   release:
     permissions:
       contents: write
     name: Create GitHub release
-    needs: [version, publish, winforms]
+    needs: [version, publish, winforms, installers]
     runs-on: ubuntu-latest
 
     steps:
@@ -161,6 +168,15 @@ jobs:
           pattern: release-*
           path: release-assets
           merge-multiple: true
+
+      - name: Verify assets and generate checksums
+        working-directory: release-assets
+        run: |
+          test "$(find . -name '*.zip' | wc -l)" -eq 5
+          test -s *-Setup.exe
+          test -s *.deb
+          test -s *.rpm
+          sha256sum *.zip *.exe *.deb *.rpm > SHA256SUMS.txt
 
       - name: Extract release notes
         shell: pwsh
@@ -192,5 +208,5 @@ jobs:
         with:
           name: QR-Barcode-generation ${{ needs.version.outputs.version }}
           body_path: release-notes.md
-          files: release-assets/*.zip
+          files: release-assets/*
           fail_on_unmatched_files: true

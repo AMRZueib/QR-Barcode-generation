@@ -133,4 +133,4 @@ and passes the version to MSBuild. Breaking changes require a major version bump
 
 ## D-12 — Desktop distribution
 
-Use Avalonia as the default client so Windows, Linux and macOS share an interface and a common QR engine. Keep the WinForms build for compatibility and critical fixes. There is no scheduled removal. Publish self-contained ZIPs to avoid requiring a separate runtime installation. Signing, notarization and installers are outside the current release.
+Use Avalonia as the default client so Windows, Linux and macOS share an interface and a common QR engine. Keep the WinForms build for compatibility and critical fixes. There is no scheduled removal. Publish self-contained ZIPs to avoid requiring a separate runtime installation. Starting with 1.0.1, NSIS, DEB and RPM installers also ship for x64. Signing and notarization remain outside the current release.
