@@ -136,5 +136,5 @@ On Windows, `dotnet test QrTool.sln -c Release` covers the full solution. See [c
 Released under the [MIT License](LICENSE) by AMRZueib.
 
 <p align="center">
-  <img src="docs/images/amr-footer.svg" width="128" height="128" alt="AMR personal logo">
+  <a href="https://github.com/AMRZueib"><img src="docs/images/amr-footer.svg" width="128" height="128" alt="AMRZueib on GitHub"></a>
 </p>

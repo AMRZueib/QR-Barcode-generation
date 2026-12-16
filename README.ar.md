@@ -146,5 +146,5 @@ dotnet test tests/QrTool.Avalonia.Tests -c Release
 طوّر البرنامج AMRZueib ونشره بموجب [رخصة MIT](LICENSE).
 
 <p align="center">
-  <img src="docs/images/amr-footer.svg" width="128" height="128" alt="شعار AMR الشخصي">
+  <a href="https://github.com/AMRZueib"><img src="docs/images/amr-footer.svg" width="128" height="128" alt="حساب AMRZueib على GitHub"></a>
 </p>
