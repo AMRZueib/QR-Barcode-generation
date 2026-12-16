@@ -8,6 +8,8 @@ Create and read QR codes offline on Windows, Linux and macOS. Choose a content t
 
 ## Get the desktop app
 
+[Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md)
+
 Download the installer for your system from the [latest release](https://github.com/AMRZueib/QR-Barcode-generation/releases/latest). The app includes .NET. All three installers target x64.
 
 | Platform | Install from your downloads folder | Uninstall |
@@ -53,6 +55,10 @@ Select **Open reader**. Open an image, drop it into the window or paste it from 
 | --- | --- |
 | Ctrl+Enter / Ctrl+S | Generate / export PNG |
 | Ctrl+O / Ctrl+V / Esc | Open, paste or close in the reader |
+
+## Android preview
+
+The [Android project and build instructions](src/QrTool.Android/README.md) cover the bilingual mobile preview. It is separate from the stable desktop release.
 
 ## Build from source
 

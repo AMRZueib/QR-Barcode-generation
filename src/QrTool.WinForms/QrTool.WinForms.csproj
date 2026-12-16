@@ -13,7 +13,8 @@
     <ApplicationIcon>QRlogo.ico</ApplicationIcon>
     <Version>1.0.1</Version>
     <AssemblyTitle>barcode Form</AssemblyTitle>
-    <Product>barcode Form</Product>
+    <Product>QR-Barcode-generation</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Copyright>Copyright © 2022</Copyright>
   </PropertyGroup>
 

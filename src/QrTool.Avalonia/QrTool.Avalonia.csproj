@@ -6,6 +6,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\QRlogo.ico</ApplicationIcon>
     <Version>1.0.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>QR-Barcode-generation</Product>
     <AssemblyTitle>QR-Barcode-generation (Avalonia)</AssemblyTitle>
     <Description>Cross-platform QR code generator and reader.</Description>

@@ -203,6 +203,11 @@ jobs:
           }
           $lines[$start..($end - 1)] | Set-Content release-notes.md -Encoding utf8
 
+      - name: Link release policies
+        run: |
+          echo >> release-notes.md
+          echo '[Code signing policy](https://github.com/AMRZueib/QR-Barcode-generation/blob/main/CODE_SIGNING.md) · [Privacy policy](https://github.com/AMRZueib/QR-Barcode-generation/blob/main/PRIVACY.md)' >> release-notes.md
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3
         with:

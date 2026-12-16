@@ -96,3 +96,12 @@ publish/
 *.gho
 *.ori
 *.orig
+
+# Mobile builds and private signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+*.pfx
+*.p12
+*.key

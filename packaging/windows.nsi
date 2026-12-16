@@ -12,11 +12,12 @@ InstallDir "$LOCALAPPDATA\Programs\AMRZueib\QrTool"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 VIProductVersion "${VERSION}.0"
-VIAddVersionKey "ProductName" "${PRODUCT}"
+VIAddVersionKey "ProductName" "QR-Barcode-generation"
+VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "CompanyName" "AMRZueib"
 VIAddVersionKey "LegalCopyright" "Copyright 2026 AMRZueib"
 VIAddVersionKey "FileDescription" "${PRODUCT} Setup"
-VIAddVersionKey "FileVersion" "${VERSION}"
+VIAddVersionKey "FileVersion" "${VERSION}.0"
 
 !define MUI_ICON "../src/QrTool.Avalonia/Assets/QRlogo.ico"
 !define MUI_ABORTWARNING

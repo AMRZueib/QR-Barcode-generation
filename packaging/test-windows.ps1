@@ -14,12 +14,20 @@ function Invoke-SetupCheck([string]$Path, [string]$Arguments) {
     if ($process.ExitCode -ne 0) { throw "$Path exited with $($process.ExitCode)" }
 }
 $smoke = Join-Path $env:TEMP ("qrtool-smoke-" + [guid]::NewGuid())
+function Test-QrProductMetadata([string]$Path) {
+    $info = (Get-Item -LiteralPath $Path).VersionInfo
+    if ($info.ProductName -cne 'QR-Barcode-generation' -or $info.ProductVersion -cne $Version) {
+        throw "Unexpected signing metadata on $Path"
+    }
+}
+Test-QrProductMetadata $Installer
 try {
     Invoke-SetupCheck $Installer '/S'
     Invoke-SetupCheck $Installer '/S'
     if ((Get-ItemPropertyValue $key 'DisplayVersion') -ne $Version -or !(Test-Path $link)) {
         throw 'Missing Windows registration or Start menu shortcut.'
     }
+    Test-QrProductMetadata "$dir\QrTool.Avalonia.exe"
     Invoke-SetupCheck "$dir\QrTool.Avalonia.exe" "--smoke `"$smoke`""
     Get-Content "$smoke\spike-ok.txt"
 } finally {
