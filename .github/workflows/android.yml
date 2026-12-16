@@ -34,7 +34,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-9.3.1/bin" >> "$GITHUB_PATH"
       - name: Test, lint and build unsigned APK
-        run: gradle --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebugAndroidTest :app:lintRelease :app:assembleRelease
       - name: Check permissions and alignment
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk

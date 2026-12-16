@@ -18,6 +18,7 @@ public class WifiCodeTest {
         assertTrue(w.hidden());
     }
     @Test public void distinguishesNetworkTypes() {
+        assertEquals("Demo", WifiCode.parse(" \uFEFF WIFI:S:Demo;P:private;;\n").ssid());
         assertNull(WifiCode.parse("hello"));
         assertTrue(WifiCode.parse("WIFI:S:Free;T:nopass;;").supported());
         assertFalse(WifiCode.parse("WIFI:S:Demo;T:WEP;P:12345;;").supported());

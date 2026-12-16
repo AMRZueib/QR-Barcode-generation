@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1]
+## Android 1.1.0 · source release
+
+- Review scanned links, contact cards, phone numbers, messages, email, coordinates and calendar events before opening the corresponding app.
+- Show Wi-Fi network details with a hidden password and report the result of Android's save request. Network connectivity is checked in system settings.
+- Add device checks for eight actions. Keep dates and decimal amounts out of the dialer.
+
+## Android 1.0.0 · source release
+
+- Introduce the native Android 8+ app with CameraX scanning, image import, eight creation modes, colors, logos and PNG sharing in English and Arabic.
+
+## Desktop [1.0.1]
 
 ### Desktop installers
 

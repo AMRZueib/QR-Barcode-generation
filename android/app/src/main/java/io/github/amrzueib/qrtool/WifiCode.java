@@ -4,6 +4,8 @@ import java.util.*;
 
 record WifiCode(String ssid, String security, String password, boolean hidden) {
     static WifiCode parse(String text) {
+        text = text.trim();
+        if (text.startsWith("\uFEFF")) text = text.substring(1).trim();
         if (!text.regionMatches(true, 0, "WIFI:", 0, 5)) return null;
         Map<String,String> fields = new HashMap<>();
         StringBuilder field = new StringBuilder();

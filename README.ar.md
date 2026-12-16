@@ -2,7 +2,14 @@
 
 [English](README.md) · [الإصدارات](https://github.com/AMRZueib/QR-Barcode-generation/releases) · [سجل التغييرات](CHANGELOG.md) · [رخصة MIT](LICENSE)
 
-أنشئ رموز QR واقرأها من الصور على جهازك دون اتصال بالإنترنت. تتحدّث المعاينة أثناء الكتابة، ويمكنك التبديل بين العربية والإنكليزية دون فقدان مدخلاتك.
+أنشئ رموز QR واقرأها دون اتصال بالإنترنت على أندرويد وويندوز ولينكس وmacOS. اختر العربية أو الإنكليزية، وخصّص الألوان والشعار، ثم احفظ النتيجة أو شاركها.
+
+| النظام | الحصول على التطبيق |
+| --- | --- |
+| ويندوز x64 | [مثبّت 1.0.1](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/QrTool-1.0.1-win-x64-Setup.exe) |
+| لينكس x64 | [ديبيان وأوبونتو](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool_1.0.1_amd64.deb) · [فيدورا](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool-1.0.1-1.x86_64.rpm) |
+| macOS والنسخ المحمولة للكمبيوتر | [ملفات ZIP وبصمات التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1) |
+| أندرويد 8 فأحدث | [المصدر والصور وخطوات البناء](android/README.md) · لم يُقدّم بعد إلى F-Droid |
 
 ![واجهة التوليد بالعربية مع المعاينة وخيارات التصدير](docs/images/avalonia-main-ar.png)
 
@@ -68,7 +75,9 @@ chmod +x QrTool.Avalonia
 
 ## تطبيق أندرويد
 
-يدعم [تطبيق أندرويد](android/README.md) المسح المباشر بالكاميرا وقراءة الصور وإنشاء ثمانية أنواع من الرموز وتخصيص الألوان والشعارات وحفظ الصور ومشاركتها. يعمل على أندرويد 8 أو أحدث. تتوفّر ملفات البناء من المصدر، ولم يُنشر التطبيق بعد على F-Droid.
+امسح الرمز بالكاميرا أو افتح صورة، ثم راجع النتيجة واختر فتح الرابط أو الاتصال أو كتابة رسالة أو حفظ جهة اتصال أو إضافة موعد أو فتح الخرائط. عند إضافة شبكة واي فاي يعرض التطبيق ردّ أندرويد على الطلب. يمكنك أيضاً إنشاء ثمانية أنواع من الرموز ومشاركة النتيجة بصورة PNG.
+
+<img src="fastlane/metadata/android/ar/images/phoneScreenshots/1.png" width="230" alt="تصميم الرمز على أندرويد"> <img src="fastlane/metadata/android/ar/images/phoneScreenshots/2.png" width="230" alt="قراءة الرمز على أندرويد">
 
 ## التشغيل من الشيفرة
 

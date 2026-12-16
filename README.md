@@ -2,7 +2,14 @@
 
 [العربية](README.ar.md) · [Releases](https://github.com/AMRZueib/QR-Barcode-generation/releases) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 
-Create and read QR codes offline on Windows, Linux and macOS. Choose a content type, edit the details and watch the preview update. Switch between English and Arabic without losing your work.
+Create and read QR codes offline on Android, Windows, Linux and macOS. Choose English or Arabic, customize colors and logos, then save or share the result.
+
+| Platform | Get QR Tool |
+| --- | --- |
+| Windows x64 | [Setup 1.0.1](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/QrTool-1.0.1-win-x64-Setup.exe) |
+| Linux x64 | [Debian / Ubuntu](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool_1.0.1_amd64.deb) · [Fedora](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool-1.0.1-1.x86_64.rpm) |
+| macOS and portable desktop builds | [ZIP downloads and checksums](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1) |
+| Android 8+ | [Source, screenshots and build instructions](android/README.md) · F-Droid listing pending submission |
 
 ![QR code generator with a live preview and export controls](docs/images/avalonia-main-en.png)
 
@@ -58,7 +65,9 @@ Select **Open reader**. Open an image, drop it into the window or paste it from 
 
 ## Android
 
-The [Android app](android/README.md) scans QR codes live or from images, creates eight types of codes and lets you add colors and a logo. Save a PNG or share it through Android. The Android 8+ app is built separately from the desktop editions. F-Droid packaging is prepared. The app is not yet listed.
+Use the camera or open an image. Review the result before opening a link, dialing, composing a message, saving a contact, adding an event, opening maps or requesting Wi-Fi setup. The app reports the Android response to Wi-Fi setup. You can also create eight types of codes and share a PNG.
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="230" alt="Android QR designer"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="230" alt="Android QR reader">
 
 ## Build from source
 

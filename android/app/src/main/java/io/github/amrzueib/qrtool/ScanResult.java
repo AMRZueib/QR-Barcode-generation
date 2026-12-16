@@ -13,10 +13,14 @@ record ScanResult(Kind kind, String display, ParsedResult parsed) {
         String s = raw.trim();
         ScanResult plain = new ScanResult(Kind.TEXT, raw, null);
         try {
-            String number = s.replaceFirst("(?i)^tel:", "").trim();
-            if (number.matches("\\+?[0-9() .-]+")) {
+            boolean telephone = s.regionMatches(true, 0, "tel:", 0, 4);
+            String number = telephone ? s.substring(4).trim() : s;
+            if (number.matches("\\+?[0-9() .-]+") && (telephone ||
+                    (!number.matches("[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}") &&
+                     !number.matches("[0-9]+(?:\\.[0-9]+)+")))) {
                 String digits = number.replaceAll("[() .-]", "");
-                if (digits.matches("\\+?[0-9]{3,15}")) return new ScanResult(Kind.PHONE, digits, null);
+                if (digits.matches(telephone ? "\\+?[0-9]{3,20}" : "\\+?[0-9]{3,15}"))
+                    return new ScanResult(Kind.PHONE, digits, null);
             }
             ParsedResult p = ResultParser.parseResult(new Result(s, null, null, BarcodeFormat.QR_CODE));
             if (p instanceof AddressBookParsedResult) return new ScanResult(Kind.CONTACT, p.getDisplayResult(), p);

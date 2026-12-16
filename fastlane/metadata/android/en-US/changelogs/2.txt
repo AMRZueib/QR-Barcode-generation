@@ -1,0 +1,1 @@
+Review a scan before dialing, opening links or maps, composing messages, saving contacts or adding calendar events. Wi-Fi passwords stay hidden until requested. The app shows the result of Android’s network save request.

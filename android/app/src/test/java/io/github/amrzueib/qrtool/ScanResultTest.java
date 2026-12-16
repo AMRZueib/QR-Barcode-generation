@@ -14,6 +14,10 @@ public class ScanResultTest {
         assertEquals(CONTACT, ScanResult.parse(Payloads.encode(7, "أحمد", "+123456", "a@example.org")).kind());
     }
     @Test public void commonVariants() {
+        assertEquals(TEXT, ScanResult.parse("2026-12-16").kind());
+        assertEquals(TEXT, ScanResult.parse("19.99").kind());
+        assertNotEquals(PHONE, ScanResult.parse("192.168.1.1").kind());
+        assertEquals(PHONE, ScanResult.parse(Payloads.encode(4, "1234567890123456")).kind());
         assertEquals("+12025550123", ScanResult.parse("+1 (202) 555-0123").display());
         assertEquals(EMAIL, ScanResult.parse("a@example.org").kind());
         assertEquals(WEB, ScanResult.parse("example.org").kind());
