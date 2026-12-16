@@ -161,7 +161,7 @@ public sealed class MainActivity : Activity
         string[] names = index switch
         {
             1 => [T("Website address", "عنوان الموقع")],
-            2 => [T("Network name", "اسم الشبكة"), T("WPA password · empty for open networks", "كلمة مرور WPA · اتركها فارغة للشبكات المفتوحة")],
+            2 => [T("Network name", "اسم الشبكة"), T("WPA password", "كلمة مرور WPA")],
             3 => [T("Email address", "البريد الإلكتروني"), T("Subject", "الموضوع"), T("Message", "الرسالة")],
             4 => [T("Phone number", "رقم الهاتف")],
             5 => [T("Phone number", "رقم الهاتف"), T("Message", "الرسالة")],
@@ -188,6 +188,9 @@ public sealed class MainActivity : Activity
             fields.Add(field);
             Add(inputs, field, 4);
         }
+        if (index == 2)
+            Add(inputs, Label(T("Leave the password blank for an open network. Anyone scanning the code can read the password.",
+                "اترك كلمة المرور فارغة للشبكة المفتوحة. يمكن لكل من يمسح الرمز قراءة كلمة المرور."), 14));
         ResetPreview();
     }
 
