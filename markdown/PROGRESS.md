@@ -1,5 +1,7 @@
 # PROGRESS.md — State tracker (the agent updates this; do not delete rows)
 
+For the subsequent desktop releases, Android migration, device testing and publication status, see the [Arabic project history](../docs/PROJECT-HISTORY.ar.md).
+
 Allowed statuses: `TODO`, `IN_PROGRESS`, `DONE`, `BLOCKED`, `WAITING_OWNER`
 
 | # | Phase | Status | Date | Commit / tag | Notes |

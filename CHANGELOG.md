@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Android 1.1.0-beta.1](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-1) · public APK
+
+- Distribute a signed, non-debuggable APK as `io.github.amrzueib.qrtool.beta` for Android 8 and later.
+- Provide an APK checksum, [certificate fingerprint](CODE_SIGNING.md) and [bilingual feedback form](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md).
+
 ## Android 1.1.0 · source release
 
 - Review scanned links, contact cards, phone numbers, messages, email, coordinates and calendar events before opening the corresponding app.
