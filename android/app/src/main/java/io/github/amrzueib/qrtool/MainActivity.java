@@ -438,6 +438,11 @@ public final class MainActivity extends Screen {
         header.addView(button(t("Clear", "مسح"), false, v -> display(Collections.emptyList())));
         add(card, header, 0);
         for (String text : codes) {
+            WifiCode wifi = WifiCode.parse(text);
+            if (wifi != null) {
+                showWifi(card, wifi);
+                continue;
+            }
             TextView value = label(text, 16, INK, false);
             value.setTextIsSelectable(true);
             add(card, value, 10);
@@ -455,6 +460,63 @@ public final class MainActivity extends Screen {
         }
         add(readings, card, 14);
         scroll.post(() -> scroll.scrollTo(0, 0));
+    }
+
+    private void showWifi(LinearLayout card, WifiCode wifi) {
+        add(card, label(t("Wi-Fi network", "شبكة واي فاي"), 16, INK, true), 14);
+        if (wifi.ssid().isEmpty()) {
+            add(card, label(t("Missing network name", "اسم الشبكة مفقود"), 16, INK, false), 6);
+            return;
+        }
+        TextView name = label(wifi.ssid(), 20, INK, true);
+        name.setTextIsSelectable(true);
+        add(card, name, 6);
+        String security = wifi.security().equals("NOPASS") ? t("Open", "مفتوحة") : wifi.security();
+        add(card, label(t("Security · ", "الحماية · ") + security +
+                (wifi.hidden() ? t("  ·  Hidden", "  ·  مخفية") : ""), 16, INK, false), 6);
+        if (!wifi.password().isEmpty()) {
+            add(card, button(t("Show password", "إظهار كلمة المرور"), false, v -> {
+                AlertDialog dialog = new AlertDialog.Builder(this)
+                        .setTitle(t("Password", "كلمة المرور")).setMessage(wifi.password())
+                        .setPositiveButton(android.R.string.ok, null).create();
+                dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                dialog.show();
+            }), 10);
+        }
+        boolean canAdd = android.os.Build.VERSION.SDK_INT >= 30 && wifi.supported();
+        add(card, button(canAdd ? t("Add network in Android", "إضافة الشبكة عبر أندرويد")
+                : t("Wi-Fi settings", "إعدادات الواي فاي"), true, v -> {
+            if (android.os.Build.VERSION.SDK_INT >= 30 && canAdd) addNetwork(wifi);
+            else wifiSettings();
+        }), 10);
+    }
+
+    private void wifiSettings() {
+        try {
+            startActivity(new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS));
+        } catch (ActivityNotFoundException | SecurityException ex) {
+            notice(t("Open Wi-Fi settings manually", "افتح إعدادات الواي فاي يدوياً"));
+        }
+    }
+
+    @androidx.annotation.RequiresApi(30)
+    private void addNetwork(WifiCode wifi) {
+        try {
+            var builder = new android.net.wifi.WifiNetworkSuggestion.Builder()
+                    .setSsid(wifi.ssid()).setIsHiddenSsid(wifi.hidden());
+            switch (wifi.security()) {
+                case "SAE", "WPA3" -> builder.setWpa3Passphrase(wifi.password());
+                case "NOPASS" -> { }
+                default -> builder.setWpa2Passphrase(wifi.password());
+            }
+            Intent intent = new Intent(android.provider.Settings.ACTION_WIFI_ADD_NETWORKS);
+            intent.putParcelableArrayListExtra(android.provider.Settings.EXTRA_WIFI_NETWORK_LIST,
+                    new ArrayList<>(Collections.singletonList(builder.build())));
+            startActivityForResult(intent, 420);
+        } catch (IllegalArgumentException | IllegalStateException | ActivityNotFoundException | SecurityException ex) {
+            notice(t("Add this network manually", "أضف الشبكة يدوياً"));
+            wifiSettings();
+        }
     }
 
     @Override protected void onDestroy() {
