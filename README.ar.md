@@ -1,8 +1,36 @@
-# مولّد وقارئ رموز QR
+<p align="center">
+  <img src="fastlane/metadata/android/ar/images/icon.png" width="78" alt="QR Tool">
+</p>
 
-[English](README.md) · [الإصدارات](https://github.com/AMRZueib/QR-Barcode-generation/releases) · [سجل التغييرات](CHANGELOG.md) · [رخصة MIT](LICENSE)
+<h1 align="center">أدوات QR</h1>
 
-أنشئ رموز QR واقرأها دون اتصال بالإنترنت على أندرويد وويندوز ولينكس وmacOS. اختر العربية أو الإنكليزية، وخصّص الألوان والشعار، ثم احفظ النتيجة أو شاركها.
+<p align="center" dir="rtl">
+  <strong>أنشئ الرمز على الكمبيوتر وامسحه بهاتفك.</strong><br>
+  ثمانية أنواع من رموز QR مع ألوان وشعارات تختارها. يعمل دون إنترنت بالعربية والإنكليزية.
+</p>
+
+<p align="center">
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml/badge.svg?branch=main" alt="Desktop CI"></a>
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml/badge.svg?branch=main" alt="Android CI"></a>
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Desktop-v1.0.1-00685d" alt="Desktop v1.0.1"></a>
+  <a href="android/README.md"><img src="https://img.shields.io/badge/Android-8%2B-415a84" alt="Android 8+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7353a5" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <strong><a href="README.md">English</a></strong> ·
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1">تنزيل البرنامج</a> ·
+  <a href="android/README.md">أندرويد</a> ·
+  <a href="CHANGELOG.md">سجل التغييرات</a> ·
+  <a href="PRIVACY.md">الخصوصية</a>
+</p>
+
+<p align="center">
+  <a href="docs/images/avalonia-main-ar.png"><img src="docs/images/avalonia-main-ar.png" width="72%" alt="معاينة الرمز على الكمبيوتر"></a>
+  <a href="fastlane/metadata/android/ar/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/ar/images/phoneScreenshots/1.png" width="24%" alt="تخصيص الشعار والألوان على الهاتف"></a>
+</p>
+
+## حمّل التطبيق
 
 | النظام | الحصول على التطبيق |
 | --- | --- |
@@ -11,9 +39,28 @@
 | macOS والنسخ المحمولة للكمبيوتر | [ملفات ZIP وبصمات التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1) |
 | أندرويد 8 فأحدث | [المصدر والصور وخطوات البناء](android/README.md) · لم يُقدّم بعد إلى F-Droid |
 
-![واجهة التوليد بالعربية مع المعاينة وخيارات التصدير](docs/images/avalonia-main-ar.png)
+## جرّب مسح الرموز
 
-## تنزيل البرنامج
+امسح أي رمز بهاتفك أو اضغط عليه لتكبيره. أنشأنا الأمثلة الثلاثة بالتطبيق وتحقّقنا من قراءتها.
+
+| المشروع على GitHub | بطاقة تجريبية | دمشق على الخريطة |
+| :---: | :---: | :---: |
+| <a href="docs/images/demo-project.png"><img src="docs/images/demo-project.png" width="188" alt="GitHub"></a> | <a href="docs/images/demo-contact.png"><img src="docs/images/demo-contact.png" width="188" alt="vCard"></a> | <a href="docs/images/demo-map.png"><img src="docs/images/demo-map.png" width="188" alt="geo"></a> |
+| شعار بحجم 18٪ | QR Tool Demo | 33.5117, 36.3061 |
+
+## من المسح إلى الاستخدام
+
+<p align="center">
+  <a href="docs/images/avalonia-reader-ar.png"><img src="docs/images/avalonia-reader-ar.png" width="72%" alt="قارئ الصور على الكمبيوتر"></a>
+  <a href="fastlane/metadata/android/ar/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/ar/images/phoneScreenshots/2.png" width="24%" alt="قراءة الرمز على أندرويد"></a>
+</p>
+
+**أندرويد** · امسح الرمز بالكاميرا أو افتح صورة، ثم راجع النتيجة واختر فتح الرابط أو الاتصال أو كتابة رسالة أو حفظ جهة اتصال أو إضافة موعد أو فتح الخرائط. عند إضافة شبكة واي فاي يعرض التطبيق ردّ أندرويد على الطلب. يمكنك أيضاً إنشاء ثمانية أنواع من الرموز ومشاركة النتيجة بصورة PNG.
+
+**الكمبيوتر** · اضغط **فتح القارئ**، ثم افتح صورة أو اسحبها إلى النافذة أو الصقها من الحافظة. إذا كانت الصورة تحوي عدة رموز، يمكنك نسخ كل نتيجة على حدة. يدعم هذا الإصدار رموز QR من الصور، ولا يدعم الكاميرا أو الباركود الخطي.
+
+<details>
+<summary><strong>تثبيت البرنامج والنسخ المحمولة والتحقق من الملفات</strong></summary>
 
 [سياسة التوقيع الرقمي · Code signing policy](CODE_SIGNING.md) · [سياسة الخصوصية](PRIVACY.md)
 
@@ -51,19 +98,16 @@ chmod +x QrTool.Avalonia
 
 نسخة Avalonia هي الأساسية. تبقى نسخة Windows الكلاسيكية `-winforms-win-x64.zip` متاحة للتوافق وإصلاح المشاكل الحرجة. يتركّز تطوير الواجهة الجديدة على Avalonia، ولم نحدّد موعدًا لإزالة النسخة الكلاسيكية.
 
-## إنشاء رمز
+</details>
+
+<details>
+<summary><strong>تخصيص الرموز واختصارات لوحة المفاتيح</strong></summary>
 
 1. اختر نصًا أو رابطًا أو شبكة Wi-Fi أو بريدًا إلكترونيًا أو رقم هاتف أو رسالة SMS أو موقعًا جغرافيًا أو بطاقة اتصال vCard. استبدل المثال ببياناتك.
 2. اختر الألوان ومستوى تصحيح الأخطاء. يُفضّل إبقاء الهامش حول الرمز لتسهيل قراءته. عند إضافة شعار يستخدم البرنامج المستوى H ويفحص قابلية القراءة، وقد يصغّر الشعار أو يزيله.
 3. صدّر صورة PNG بمقاس 256 أو 512 أو 1024 أو 2048 بكسل، أو ملف SVG قابل للتكبير، أو انسخ المعاينة. جرّب مسح النتيجة قبل الطباعة.
 
 كل من يمسح رمز Wi-Fi يستطيع قراءة بيانات الدخول، فانتبه عند مشاركة الصورة.
-
-## قراءة صورة
-
-اضغط **فتح القارئ**، ثم افتح صورة أو اسحبها إلى النافذة أو الصقها من الحافظة. إذا كانت الصورة تحوي عدة رموز، يمكنك نسخ كل نتيجة على حدة. يدعم هذا الإصدار رموز QR من الصور، ولا يدعم الكاميرا أو الباركود الخطي.
-
-![قارئ الرموز يعرض الرابط المستخرج من الصورة](docs/images/avalonia-reader-ar.png)
 
 | الاختصار | الوظيفة |
 | --- | --- |
@@ -73,13 +117,12 @@ chmod +x QrTool.Avalonia
 | Ctrl+V | لصق صورة في القارئ |
 | Esc | إغلاق القارئ |
 
-## تطبيق أندرويد
+</details>
 
-امسح الرمز بالكاميرا أو افتح صورة، ثم راجع النتيجة واختر فتح الرابط أو الاتصال أو كتابة رسالة أو حفظ جهة اتصال أو إضافة موعد أو فتح الخرائط. عند إضافة شبكة واي فاي يعرض التطبيق ردّ أندرويد على الطلب. يمكنك أيضاً إنشاء ثمانية أنواع من الرموز ومشاركة النتيجة بصورة PNG.
+<details>
+<summary><strong>البناء من المصدر والمساهمة</strong></summary>
 
-<img src="fastlane/metadata/android/ar/images/phoneScreenshots/1.png" width="230" alt="تصميم الرمز على أندرويد"> <img src="fastlane/metadata/android/ar/images/phoneScreenshots/2.png" width="230" alt="قراءة الرمز على أندرويد">
-
-## التشغيل من الشيفرة
+لأندرويد، اتبع [خطوات البناء باستخدام Gradle](android/README.md). الأوامر التالية خاصة بنسخة الكمبيوتر.
 
 ثبّت ‎.NET 10 SDK ثم نفّذ الأوامر التالية من مجلد المشروع.
 
@@ -90,6 +133,8 @@ dotnet test tests/QrTool.Avalonia.Tests -c Release
 ```
 
 على Windows يمكنك اختبار الحل كاملًا بالأمر `dotnet test QrTool.sln -c Release`. راجع [دليل المساهمة](CONTRIBUTING.md) و[بنية المشروع](docs/ARCHITECTURE.md).
+
+</details>
 
 ## رسالة من صاحب المشروع
 

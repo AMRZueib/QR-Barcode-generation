@@ -1,8 +1,36 @@
-# QR Code Generator & Reader
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="78" alt="QR Tool">
+</p>
 
-[العربية](README.ar.md) · [Releases](https://github.com/AMRZueib/QR-Barcode-generation/releases) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+<h1 align="center">QR Tool</h1>
 
-Create and read QR codes offline on Android, Windows, Linux and macOS. Choose English or Arabic, customize colors and logos, then save or share the result.
+<p align="center" dir="ltr">
+  <strong>Create a code on your computer. Scan it on your phone.</strong><br>
+  Eight types of QR codes, custom colors and logos. Works offline in English and Arabic.
+</p>
+
+<p align="center">
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml/badge.svg?branch=main" alt="Desktop CI"></a>
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml/badge.svg?branch=main" alt="Android CI"></a>
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Desktop-v1.0.1-00685d" alt="Desktop v1.0.1"></a>
+  <a href="android/README.md"><img src="https://img.shields.io/badge/Android-8%2B-415a84" alt="Android 8+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7353a5" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <strong><a href="README.ar.md">العربية</a></strong> ·
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1">Downloads</a> ·
+  <a href="android/README.md">Android</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="PRIVACY.md">Privacy</a>
+</p>
+
+<p align="center">
+  <a href="docs/images/avalonia-main-en.png"><img src="docs/images/avalonia-main-en.png" width="72%" alt="Desktop QR editor with live preview"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Logo and color controls on Android"></a>
+</p>
+
+## Get QR Tool
 
 | Platform | Get QR Tool |
 | --- | --- |
@@ -11,9 +39,28 @@ Create and read QR codes offline on Android, Windows, Linux and macOS. Choose En
 | macOS and portable desktop builds | [ZIP downloads and checksums](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1) |
 | Android 8+ | [Source, screenshots and build instructions](android/README.md) · F-Droid listing pending submission |
 
-![QR code generator with a live preview and export controls](docs/images/avalonia-main-en.png)
+## Try these codes
 
-## Get the desktop app
+Scan a sample with your phone or select it to open the full image. All three were generated and read back by QR Tool.
+
+| Project on GitHub | Sample contact | Damascus on the map |
+| :---: | :---: | :---: |
+| <a href="docs/images/demo-project.png"><img src="docs/images/demo-project.png" width="188" alt="GitHub"></a> | <a href="docs/images/demo-contact.png"><img src="docs/images/demo-contact.png" width="188" alt="vCard"></a> | <a href="docs/images/demo-map.png"><img src="docs/images/demo-map.png" width="188" alt="geo"></a> |
+| Logo · 18% | QR Tool Demo | 33.5117, 36.3061 |
+
+## From a scan to an action
+
+<p align="center">
+  <a href="docs/images/avalonia-reader-en.png"><img src="docs/images/avalonia-reader-en.png" width="72%" alt="Read a QR image on desktop"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Read a code on Android"></a>
+</p>
+
+**Android** · Use the camera or open an image. Review the result before opening a link, dialing, composing a message, saving a contact, adding an event, opening maps or requesting Wi-Fi setup. The app reports the Android response to Wi-Fi setup. You can also create eight types of codes and share a PNG.
+
+**Desktop** · Select **Open reader**. Open an image, drop it into the window or paste it from the clipboard. Copy individual results when an image contains several codes. The reader handles QR codes in images. Camera capture and linear barcodes are outside this release.
+
+<details>
+<summary><strong>Desktop installation, portable builds and checksums</strong></summary>
 
 [Code signing policy](CODE_SIGNING.md) · [Privacy policy](PRIVACY.md)
 
@@ -44,7 +91,10 @@ Linux needs desktop libraries including X11, fontconfig and FreeType. The macOS 
 
 The Avalonia app is the default. The classic Windows edition (`-winforms-win-x64.zip`) remains available for compatibility and critical fixes. New interface work targets Avalonia. No removal date is set.
 
-## Create a code
+</details>
+
+<details>
+<summary><strong>Desktop design tips and keyboard shortcuts</strong></summary>
 
 1. Choose text, URL, Wi-Fi, email, phone, SMS, location or vCard. Replace the example with your own details.
 2. Choose colors and error correction. Keep the quiet zone enabled for easier scanning. Adding a logo selects level H. The generator checks readability and can shrink or omit the logo.
@@ -52,24 +102,17 @@ The Avalonia app is the default. The classic Windows edition (`-winforms-win-x64
 
 Anyone who scans a Wi-Fi QR code can read the credentials. Share the image with care.
 
-## Read an image
-
-Select **Open reader**. Open an image, drop it into the window or paste it from the clipboard. Copy individual results when an image contains several codes. The reader handles QR codes in images. Camera capture and linear barcodes are outside this release.
-
-![Reader showing a decoded URL](docs/images/avalonia-reader-en.png)
-
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+Enter / Ctrl+S | Generate / export PNG |
 | Ctrl+O / Ctrl+V / Esc | Open, paste or close in the reader |
 
-## Android
+</details>
 
-Use the camera or open an image. Review the result before opening a link, dialing, composing a message, saving a contact, adding an event, opening maps or requesting Wi-Fi setup. The app reports the Android response to Wi-Fi setup. You can also create eight types of codes and share a PNG.
+<details>
+<summary><strong>Build from source and contribute</strong></summary>
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="230" alt="Android QR designer"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="230" alt="Android QR reader">
-
-## Build from source
+For Android, follow the [Gradle build guide](android/README.md). The following commands build and test the desktop app.
 
 Install the .NET 10 SDK and run these commands from the repository root.
 
@@ -80,6 +123,8 @@ dotnet test tests/QrTool.Avalonia.Tests -c Release
 ```
 
 On Windows, `dotnet test QrTool.sln -c Release` covers the full solution. See [contributing](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md) and [design decisions](docs/DECISIONS.md).
+
+</details>
 
 ## Author’s note
 
