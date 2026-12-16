@@ -1,11 +1,12 @@
 # سجلّ تطوير QR Tool وتسليمه
 
-آخر مراجعة في 16 كانون الأول 2026. يوثّق هذا السجل القرارات ونتائج العمل خلال جلسة التطوير، ويستبعد بيانات تسجيل الدخول وأسرار التوقيع ومحتوى الرموز الشخصية.
+آخر مراجعة في 17 كانون الأول 2026. يوثّق هذا السجل القرارات ونتائج العمل خلال جلسة التطوير، ويستبعد بيانات تسجيل الدخول وأسرار التوقيع ومحتوى الرموز الشخصية.
 
 ## أين وصل المشروع؟
 
 | المنصة | الإصدار | ما يستطيع المستخدم تنزيله |
 | --- | --- | --- |
+| أندرويد المستقر | [1.0.0](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-stable-1.0.0) | [APK الموقّع لأندرويد 8 فأحدث](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-stable-1.0.0/QR-Tool-1.0.0.apk) · [شهادة التوقيع](../CODE_SIGNING.md) |
 | الكمبيوتر | [v1.0.2](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.2) | إصدار مستقر، ثلاثة مثبّتات وخمسة ملفات ZIP و[قائمة بصمات التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/SHA256SUMS.txt) |
 | أندرويد 8 فأحدث | [1.1.0-beta.2](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-2) | [تنزيل APK الموقّع](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk) · [بصمة التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-beta2-SHA256SUMS.txt) · [نموذج الملاحظات](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md) |
 | أندرويد للمراجعة | [android-v1.1.0](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-v1.1.0) | مصدر ووصفة بناء F-Droid. لم يُفتح طلب إدراج رسمي بعد |
@@ -82,6 +83,10 @@
 | هاتف سامسونج على Android 17 | على نسخة التطوير اشتغلت الكاميرا الخلفية والفلاش، وقُرئ رمز شبكة فعلي. حُفظت صورة ملوّنة بشعار وقُرئت مجدداً. فُتحت المشاركة دون إرسال. أظهر محرّر جهات الاتصال الاسم والرقم والبريد وأُلغي الحفظ. أظهر إلغاء طلب شبكة وهمية رسالة واضحة. لم يُختبر اتصال فعلي بشبكة جديدة. |
 | الاختبارات الآلية | نجح 11 اختبار وحدة لأندرويد. تحقّقت أداة الهاتف من ثمانية أزرار عبر اعتراض طلبات الفتح قبل تنفيذها. لم تُجر مكالمات أو تُرسل رسائل. لا تعني هذه النتائج تجربة كل تطبيق خارجي أو إعادة اختبار ملف Beta المنشور على الهاتف. |
 | حزمة Beta 1 | نجاح البناء وAndroid lint دون أخطاء مع 14 تحذيراً، والتحقق من توقيع v2 وv3 والحجم والمحاذاة والأذونات. [فحص وسم أندرويد](https://github.com/AMRZueib/QR-Barcode-generation/actions/runs/49843986245) منفصل عن [فحوص الكمبيوتر](https://github.com/AMRZueib/QR-Barcode-generation/actions/runs/49843866826). |
+
+## أندرويد المستقر 1.0.0
+
+يحمل البناء 4 الوسم `android-stable-1.0.0` لأن الوسم القديم `android-v1.0.0` يشير إلى مصدر سابق. للنسخة المستقرة معرّف ومفتاح مستقلان عن البيتا. تحقّقنا من توقيعَي v2 وv3 ومحاذاة الحزمة. نجح 11 اختبار وحدة وأظهر Lint خمسة تحذيرات دون أخطاء. على Galaxy A57 نجحت إجراءات القراءة الثمانية في نسخة الاختبار مع اعتراض الطلبات الخارجية، ثم ثُبّتت الحزمة المستقرة الموقّعة وجُرّب توليد رمز والتحقّق من قراءته والتبديل للعربية.
 
 ## فحوص GitHub Actions
 

@@ -1,7 +1,7 @@
 ---
-name: Android beta feedback · ملاحظات أندرويد
+name: Android feedback · ملاحظات أندرويد
 about: Share a test result, problem or suggestion · شارك نتيجة تجربة أو مشكلة أو اقتراح
-title: "[Android Beta] "
+title: "[Android] "
 ---
 
 This report is public. Omit passwords, private QR codes, phone numbers and identifiers.
@@ -9,7 +9,7 @@ This report is public. Omit passwords, private QR codes, phone numbers and ident
 
 ### Device model and Android version · طراز الهاتف وإصدار أندرويد
 
-### QR Tool Beta version · إصدار التطبيق
+### QR Tool version (stable or beta) · إصدار التطبيق (مستقر أو تجريبي)
 
 ### What did you try? · ماذا جرّبت؟
 

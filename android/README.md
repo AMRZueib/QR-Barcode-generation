@@ -1,8 +1,8 @@
 # QR Tool for Android
 
-**[Download QR Tool Beta for Android 8+ (APK)](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk)** · [Checksums and release notes](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-2) · [Send feedback](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md)
+**[Download QR Tool 1.0.0 Stable for Android 8+ (APK)](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-stable-1.0.0/QR-Tool-1.0.0.apk)** · [Checksums and release notes](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-stable-1.0.0) · [Send feedback](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md)
 
-The public beta has its own app ID and [signing certificate](../CODE_SIGNING.md). It can coexist with the local debug app and a future F-Droid installation. Use sample data when reporting problems on GitHub.
+The [signed stable APK](../CODE_SIGNING.md) installs alongside QR Tool Beta. Stable builds use a separate package and signing certificate. Use sample data when reporting problems on GitHub.
 
 <img src="../fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="260" alt="Custom logo and PNG output"> <img src="../fastlane/metadata/android/ar/images/phoneScreenshots/2.png" width="260" alt="Arabic reader and editor">
 
@@ -44,4 +44,4 @@ adb shell am instrument -w io.github.amrzueib.qrtool.dev.test/io.github.amrzueib
 
 The [MIT license](../LICENSE) covers the original project sources. CameraX, AndroidX and ZXing Core are distributed under Apache 2.0. Source dependencies resolve through Google Maven and Maven Central. See the [privacy policy](../PRIVACY.md) and [store metadata](../fastlane/metadata/android).
 
-Use Android-specific tags of the form `android-v1.0.0`. Desktop tags use a different namespace. Pin the full source commit in the fdroiddata build recipe, select `android/app` as the subdirectory and use the default Gradle release. The intended distribution channel builds and signs its own APK. No developer certificate, binary download or custom repository is required. Inclusion is subject to F-Droid review.
+The first stable binary uses `android-stable-1.0.0`. Earlier `android-v*` tags identify source previews. Desktop tags use a different namespace. Pin the full source commit in the fdroiddata build recipe, select `android/app` as the subdirectory and use the default Gradle release. The intended distribution channel builds and signs its own APK. No developer certificate, binary download or custom repository is required. Inclusion is subject to F-Droid review.
