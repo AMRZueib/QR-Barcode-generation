@@ -3,9 +3,14 @@ on:
   push:
     branches: [main]
     tags: ['android-v*', 'android-beta-*']
-    paths: ['android/**', 'fastlane/**', '.github/workflows/android.yml']
+    paths: &android_paths
+      - 'android/**'
+      - '.github/workflows/android.yml'
+      - '!**.md'
+      - '!**.mdx'
+      - '!android/docs/**'
   pull_request:
-    paths: ['android/**', 'fastlane/**', '.github/workflows/android.yml']
+    paths: *android_paths
   workflow_dispatch:
 
 permissions:

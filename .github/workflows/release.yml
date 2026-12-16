@@ -29,81 +29,35 @@ jobs:
   publish:
     name: Publish Avalonia (${{ matrix.rid }})
     needs: version
-    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - rid: win-x64
             os: windows-latest
-            smoke: true
           - rid: linux-x64
             os: ubuntu-latest
-            smoke: true
-          - rid: osx-x64
-            os: macos-latest
-            smoke: false
-          - rid: osx-arm64
-            os: macos-latest
-            smoke: true
+    uses: ./.github/workflows/desktop-package.yml
+    with:
+      rid: ${{ matrix.rid }}
+      os: ${{ matrix.os }}
+      version: ${{ needs.version.outputs.version }}
+      prefix: release
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up .NET
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: "10.0.x"
-
-      - name: Publish
-        shell: pwsh
-        run: >
-          dotnet publish "src/QrTool.Avalonia/QrTool.Avalonia.csproj"
-          -c Release -r ${{ matrix.rid }} --self-contained true
-          -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:Version=${{ needs.version.outputs.version }}
-          -o publish
-
-      - name: Smoke test (Windows)
-        if: runner.os == 'Windows' && matrix.smoke
-        shell: pwsh
-        run: |
-          $process = Start-Process -FilePath "publish/QrTool.Avalonia.exe" `
-            -ArgumentList "--smoke", "smoke" -Wait -PassThru
-          if ($process.ExitCode -ne 0) {
-            throw "Smoke test failed with exit code $($process.ExitCode)."
-          }
-
-      - name: Smoke test (native Linux and macOS)
-        if: runner.os != 'Windows' && matrix.smoke
-        shell: bash
-        run: ./publish/QrTool.Avalonia --smoke smoke
-
-      - name: Verify smoke output
-        if: matrix.smoke
-        shell: pwsh
-        run: |
-          if (-not (Test-Path "smoke/spike-ok.txt")) {
-            throw "The smoke test did not write spike-ok.txt."
-          }
-          Get-Content "smoke/spike-ok.txt"
-
-      - name: Package
-        shell: pwsh
-        run: |
-          $version = "${{ needs.version.outputs.version }}"
-          $files = Get-ChildItem publish -File | Where-Object { $_.Extension -ne ".pdb" }
-          Compress-Archive -Path $files.FullName `
-            -DestinationPath "QR-Barcode-generation-$version-${{ matrix.rid }}.zip"
-
-      - name: Upload package
-        uses: actions/upload-artifact@v7
-        with:
-          name: release-${{ matrix.rid }}
-          path: QR-Barcode-generation-${{ needs.version.outputs.version }}-${{ matrix.rid }}.zip
-          if-no-files-found: error
+  publish-macos:
+    name: Publish Avalonia (${{ matrix.rid }})
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [osx-x64, osx-arm64]
+    uses: ./.github/workflows/desktop-package.yml
+    with:
+      rid: ${{ matrix.rid }}
+      os: macos-latest
+      version: ${{ needs.version.outputs.version }}
+      prefix: release
+      smoke: ${{ matrix.rid == 'osx-arm64' }}
 
   winforms:
     name: Publish WinForms (win-x64)
@@ -155,7 +109,7 @@ jobs:
     permissions:
       contents: write
     name: Create GitHub release
-    needs: [version, publish, winforms, installers]
+    needs: [version, publish, publish-macos, winforms, installers]
     runs-on: ubuntu-latest
 
     steps:
