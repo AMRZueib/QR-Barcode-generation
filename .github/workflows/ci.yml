@@ -93,7 +93,7 @@ jobs:
           -c Release -r ${{ matrix.rid }} --self-contained true
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:Version=1.0.1
+          -p:Version=1.0.2
           -o publish
 
       - name: Smoke test (Windows)
@@ -124,13 +124,13 @@ jobs:
         run: |
           $files = Get-ChildItem publish -File | Where-Object { $_.Extension -ne ".pdb" }
           Compress-Archive -Path $files.FullName `
-            -DestinationPath "QR-Barcode-generation-1.0.1-${{ matrix.rid }}.zip"
+            -DestinationPath "QR-Barcode-generation-1.0.2-${{ matrix.rid }}.zip"
 
       - name: Upload package
         uses: actions/upload-artifact@v7
         with:
           name: avalonia-${{ matrix.rid }}
-          path: QR-Barcode-generation-1.0.1-${{ matrix.rid }}.zip
+          path: QR-Barcode-generation-1.0.2-${{ matrix.rid }}.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -138,5 +138,5 @@ jobs:
     needs: publish-smoke
     uses: ./.github/workflows/installers.yml
     with:
-      version: "1.0.1"
+      version: "1.0.2"
       prefix: avalonia

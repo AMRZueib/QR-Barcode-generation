@@ -12,14 +12,14 @@
 <p align="center">
   <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/ci.yml/badge.svg?branch=main" alt="Desktop CI"></a>
   <a href="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml"><img src="https://github.com/AMRZueib/QR-Barcode-generation/actions/workflows/android.yml/badge.svg?branch=main" alt="Android CI"></a>
-  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Desktop-v1.0.1-00685d" alt="Desktop v1.0.1"></a>
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/Desktop-v1.0.2-00685d" alt="Desktop v1.0.2"></a>
   <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk"><img src="https://img.shields.io/badge/Android-Download%20Beta%20APK-00685d" alt="تنزيل نسخة أندرويد التجريبية"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7353a5" alt="MIT"></a>
 </p>
 
 <p align="center">
   <strong><a href="README.md">English</a></strong> ·
-  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1">تنزيل نسخة الكمبيوتر</a> ·
+  <a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.2">تنزيل نسخة الكمبيوتر</a> ·
   <strong><a href="https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk">تحميل أندرويد APK</a></strong> ·
   <a href="https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md">شاركنا تجربتك</a> ·
   <a href="CHANGELOG.md">سجل التغييرات</a> ·
@@ -35,9 +35,10 @@
 
 | النظام | الحصول على التطبيق |
 | --- | --- |
-| ويندوز x64 | [مثبّت 1.0.1](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/QrTool-1.0.1-win-x64-Setup.exe) |
-| لينكس x64 | [ديبيان وأوبونتو](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool_1.0.1_amd64.deb) · [فيدورا](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/qrtool-1.0.1-1.x86_64.rpm) |
-| macOS والنسخ المحمولة للكمبيوتر | [ملفات ZIP وبصمات التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/v1.0.1) |
+| ويندوز x64 | [مثبّت 1.0.2](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QrTool-1.0.2-win-x64-Setup.exe) |
+| لينكس x64 | [ديبيان وأوبونتو](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/qrtool_1.0.2_amd64.deb) · [فيدورا](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/qrtool-1.0.2-1.x86_64.rpm) |
+| macOS | [معالجات Apple silicon](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QR-Barcode-generation-1.0.2-osx-arm64.zip) · [معالجات Intel](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QR-Barcode-generation-1.0.2-osx-x64.zip) |
+| النسخ المحمولة ZIP | [ويندوز x64](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QR-Barcode-generation-1.0.2-win-x64.zip) · [لينكس x64](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QR-Barcode-generation-1.0.2-linux-x64.zip) · [ويندوز الكلاسيكية](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/QR-Barcode-generation-1.0.2-winforms-win-x64.zip) |
 | أندرويد 8 فأحدث | [تحميل النسخة التجريبية 1.1.0-beta.2 بصيغة APK](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk) · [تفاصيل الإصدار وبصمة التحقق](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-2) |
 
 **تجرّب التطبيق على أندرويد؟** افتح ملف APK بعد تنزيله وأكّد التثبيت. تظهر النسخة باسم QR Tool Beta إلى جانب أي نسخة أخرى. [شاركنا ما نجح معك أو ما يحتاج إلى تحسين](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md). الملاحظات علنية، فتجنّب نشر الرموز الخاصة وكلمات المرور. [المصدر وخطوات البناء](android/README.md).
@@ -71,13 +72,13 @@
 
 | النظام | التثبيت من مجلد التنزيلات | إزالة البرنامج |
 | --- | --- | --- |
-| Windows | شغّل `QrTool-1.0.1-win-x64-Setup.exe` واختر العربية أو الإنكليزية | الإعدادات ← التطبيقات ← التطبيقات المثبّتة |
-| Ubuntu وDebian | `sudo apt install ./qrtool_1.0.1_amd64.deb` | `sudo apt remove qrtool` |
-| Fedora | `sudo dnf install ./qrtool-1.0.1-1.x86_64.rpm` | `sudo dnf remove qrtool` |
+| Windows | شغّل `QrTool-1.0.2-win-x64-Setup.exe` واختر العربية أو الإنكليزية | الإعدادات ← التطبيقات ← التطبيقات المثبّتة |
+| Ubuntu وDebian | `sudo apt install ./qrtool_1.0.2_amd64.deb` | `sudo apt remove qrtool` |
+| Fedora | `sudo dnf install ./qrtool-1.0.2-1.x86_64.rpm` | `sudo dnf remove qrtool` |
 
 على Windows يُثبَّت البرنامج لحسابك ويظهر في قائمة ابدأ، ويمكنك اختيار إضافة اختصار لسطح المكتب. على Linux افتحه من قائمة التطبيقات أو بالأمر `qrtool`. أغلق البرنامج قبل تحديثه. تبقى إعدادات اللغة محفوظة بعد إزالة البرنامج.
 
-الحزم غير موقّعة رقمياً، وقد يعرض Windows تنبيهاً بأن الناشر غير معروف. للتحقق من سلامة التنزيل، قارن بصمة الملف مع القيمة الموجودة في `SHA256SUMS.txt` المرفق بالإصدار.
+الحزم غير موقّعة رقمياً، وقد يعرض Windows تنبيهاً بأن الناشر غير معروف. للتحقق من سلامة التنزيل، قارن بصمة الملف مع القيمة الموجودة في [SHA256SUMS.txt](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/SHA256SUMS.txt) المرفق بالإصدار.
 
 ### النسخ المحمولة
 

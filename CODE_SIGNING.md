@@ -6,12 +6,12 @@ GitHub beta APKs use a dedicated signing key and the package `io.github.amrzueib
 
 ## Current status
 
-The public Windows downloads through **v1.0.1** are unsigned. No SignPath approval or certificate is claimed. Android development builds use a test key and a separate application ID. The Android release build is unsigned for packaging by F-Droid. It is outside the Windows signing process.
+The public Windows downloads through **v1.0.2** are unsigned. No SignPath approval or certificate is claimed. Android development builds use a test key and a separate application ID. The Android release build is unsigned for packaging by F-Droid. It is outside the Windows signing process.
 
-For v1.0.1, download [SHA256SUMS.txt](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/SHA256SUMS.txt) alongside the installer. From that directory in PowerShell, compare the displayed hashes.
+For v1.0.2, download [SHA256SUMS.txt](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.2/SHA256SUMS.txt) alongside the installer. From that directory in PowerShell, compare the displayed hashes.
 
 ```powershell
-Get-FileHash .\QrTool-1.0.1-win-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\QrTool-1.0.2-win-x64-Setup.exe -Algorithm SHA256
 Select-String 'Setup.exe' .\SHA256SUMS.txt
 ```
 
