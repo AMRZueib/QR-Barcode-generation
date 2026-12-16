@@ -8,6 +8,7 @@ import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -34,6 +35,12 @@ public final class MainActivity extends Screen {
     private Button type, generate, customize;
     private TextView error;
     private boolean expanded;
+
+    private final ActivityResultLauncher<Intent> network = registerForActivityResult(
+            new StartActivityForResult(), result -> {
+        if (android.os.Build.VERSION.SDK_INT >= 30)
+            networkResult(result.getResultCode(), result.getData());
+    });
 
     private final ActivityResultLauncher<String> permission = registerForActivityResult(new RequestPermission(),
             ok -> { if (ok) scan(); else notice(t("Allow camera access or choose an image.", "اسمح بالكاميرا أو اختر صورة.")); });
@@ -443,9 +450,28 @@ public final class MainActivity extends Screen {
                 showWifi(card, wifi);
                 continue;
             }
-            TextView value = label(text, 16, INK, false);
+            ScanResult result = ScanResult.parse(text);
+            TextView value = label(result.display(), 16, INK, false);
             value.setTextIsSelectable(true);
             add(card, value, 10);
+            String action = switch (result.kind()) {
+                case WEB -> t("Open link", "فتح الرابط");
+                case PHONE -> t("Dial number", "الاتصال بالرقم");
+                case CONTACT -> t("Save contact", "حفظ جهة الاتصال");
+                case MAP -> t("Open in maps", "فتح في الخرائط");
+                case EMAIL -> t("Compose email", "كتابة بريد إلكتروني");
+                case SMS -> t("Compose SMS", "كتابة رسالة نصية");
+                case EVENT -> t("Add to calendar", "إضافة إلى التقويم");
+                case TEXT -> null;
+            };
+            if (action != null) add(card, button(action, true, v -> {
+                try {
+                    startActivity(ScanActions.intent(result));
+                } catch (ActivityNotFoundException | SecurityException | IllegalArgumentException unavailable) {
+                    notice(t("No compatible app available. You can copy the text.",
+                            "لا يوجد تطبيق مناسب. يمكنك نسخ النص."));
+                }
+            }), 10);
             LinearLayout row = box(true);
             flex(row, button(t("Copy", "نسخ"), false, v -> {
                 ClipboardManager manager = (ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
@@ -512,11 +538,38 @@ public final class MainActivity extends Screen {
             Intent intent = new Intent(android.provider.Settings.ACTION_WIFI_ADD_NETWORKS);
             intent.putParcelableArrayListExtra(android.provider.Settings.EXTRA_WIFI_NETWORK_LIST,
                     new ArrayList<>(Collections.singletonList(builder.build())));
-            startActivityForResult(intent, 420);
+            network.launch(intent);
         } catch (IllegalArgumentException | IllegalStateException | ActivityNotFoundException | SecurityException ex) {
             notice(t("Add this network manually", "أضف الشبكة يدوياً"));
             wifiSettings();
         }
+    }
+
+    @androidx.annotation.RequiresApi(30)
+    private void networkResult(int code, Intent data) {
+        ArrayList<Integer> values = data == null ? null :
+                data.getIntegerArrayListExtra(Settings.EXTRA_WIFI_NETWORK_RESULT_LIST);
+        String message;
+        if (code == RESULT_CANCELED) {
+            message = t("Request closed without saving. If the network is already saved, select it in Wi-Fi settings.",
+                    "أُغلق الطلب من دون حفظ. إذا كانت الشبكة محفوظة مسبقاً، اخترها من إعدادات الواي فاي.");
+        } else if (code != RESULT_OK || values == null || values.isEmpty() || values.get(0) == null) {
+            message = t("Android did not confirm the result. Check Wi-Fi settings.",
+                    "لم يؤكد أندرويد نتيجة الطلب. تحقق من إعدادات الواي فاي.");
+        } else {
+            message = switch (values.get(0)) {
+                case Settings.ADD_WIFI_RESULT_SUCCESS -> t("Network saved. Check Wi-Fi settings to confirm the connection.",
+                        "تم حفظ الشبكة. تحقق من الاتصال في إعدادات الواي فاي.");
+                case Settings.ADD_WIFI_RESULT_ALREADY_EXISTS -> t("Network already saved. Select it in Wi-Fi settings.",
+                        "الشبكة محفوظة مسبقاً. اخترها من إعدادات الواي فاي.");
+                case Settings.ADD_WIFI_RESULT_ADD_OR_UPDATE_FAILED -> t("Could not save the network. Check its name and password.",
+                        "تعذّر حفظ الشبكة. تحقق من اسم الشبكة وكلمة المرور.");
+                default -> t("Check the network in Wi-Fi settings.", "تحقق من الشبكة في إعدادات الواي فاي.");
+            };
+        }
+        new AlertDialog.Builder(this).setTitle(t("Wi-Fi", "واي فاي")).setMessage(message)
+                .setPositiveButton(t("Wi-Fi settings", "إعدادات الواي فاي"), (d, which) -> wifiSettings())
+                .setNegativeButton(t("Close", "إغلاق"), null).show();
     }
 
     @Override protected void onDestroy() {
