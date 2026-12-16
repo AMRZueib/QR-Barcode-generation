@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2]
+
+Open **About** in the desktop header to see the version, the author's note and the AMR logo. Select the logo or the account name to open [AMRZueib on GitHub](https://github.com/AMRZueib). Available in English and Arabic on Windows, Linux and macOS, including classic WinForms on Windows.
+
+اختر **حول البرنامج** من أعلى النافذة لرؤية رقم الإصدار ووصية المطوّر. اضغط شعار AMR أو اسم الحساب لفتح صفحته على GitHub.
+
+## [Android 1.1.0-beta.2](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-2) · public APK
+
+Tap the information icon beside the language switch for the version, author's note and clickable AMR logo. Updates Beta 1 in place.
+
 ## [Android 1.1.0-beta.1](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-1) · public APK
 
 - Distribute a signed, non-debuggable APK as `io.github.amrzueib.qrtool.beta` for Android 8 and later.

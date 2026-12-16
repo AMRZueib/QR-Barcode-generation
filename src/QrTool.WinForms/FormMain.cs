@@ -1,4 +1,5 @@
 using QrTool.Core;
+using QrTool;
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -25,6 +26,17 @@ namespace barcode_Form
         public FormMain()
         {
             InitializeComponent();
+            tlpHeader.ColumnCount = 4;
+            tlpHeader.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            var about = new Button
+            {
+                Text = Loc.T("About.Title"), AutoSize = true, Dock = DockStyle.Fill,
+                FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(0, 104, 93),
+                ForeColor = Color.White, Margin = Padding.Empty, Font = btnReadQr.Font,
+                Padding = new Padding(8, 0, 8, 0), TabIndex = 3
+            };
+            about.Click += ShowAbout;
+            tlpHeader.Controls.Add(about, 3, 0);
             Loc.ApplyDirection(this);
             Loc.ApplyAccessibility(this);
             lblLogoSize.Text = Loc.Format("Logo.SizeFormat", trkLogoSize.Value);
@@ -34,6 +46,67 @@ namespace barcode_Form
 
         /// <summary>True when the form closed so Program can recreate it in the new language.</summary>
         public bool LanguageChangeRequested { get; private set; }
+
+        private void ShowAbout(object sender, EventArgs e)
+        {
+            using var dialog = new Form
+            {
+                Text = Loc.T("About.Title"), StartPosition = FormStartPosition.CenterParent,
+                ShowInTaskbar = false, FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false, MinimizeBox = false, Icon = Icon,
+                AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Font = Font, BackColor = Color.White, ForeColor = Color.FromArgb(19, 46, 57)
+            };
+            Loc.ApplyDirection(dialog);
+            var panel = new TableLayoutPanel
+            {
+                ColumnCount = 1, AutoSize = true, Padding = new Padding(22),
+                AutoSizeMode = AutoSizeMode.GrowAndShrink
+            };
+            dialog.Controls.Add(panel);
+            Label Line(string text) => new Label
+            {
+                Text = text, Anchor = AnchorStyles.None, AutoSize = true,
+                Margin = new Padding(6), TextAlign = ContentAlignment.MiddleCenter
+            };
+            var heading = Line("QR Tool  " + AuthorProfile.Version);
+            heading.RightToLeft = RightToLeft.No;
+            using var titleFont = new Font(Font.FontFamily, 16, FontStyle.Bold);
+            heading.Font = titleFont;
+            panel.Controls.Add(heading);
+            panel.Controls.Add(Line(Loc.T("About.Description")));
+            using var source = AuthorProfile.OpenLogo();
+            using var original = Image.FromStream(source);
+            int side = LogicalToDeviceUnits(112);
+            using var image = new Bitmap(original, side, side);
+            var logo = new Button
+            {
+                AccessibleName = Loc.T("About.Profile"), Image = image, Anchor = AnchorStyles.None,
+                BackColor = Color.FromArgb(16, 53, 54), FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand, Size = new Size(side, side), RightToLeft = RightToLeft.No
+            };
+            logo.FlatAppearance.BorderSize = 0;
+            var profile = new LinkLabel
+            {
+                Text = AuthorProfile.Caption, AutoSize = true, Anchor = AnchorStyles.None,
+                LinkColor = Color.Teal, RightToLeft = RightToLeft.No, Margin = new Padding(8)
+            };
+            void OpenProfile()
+            {
+                if (!AuthorProfile.TryOpen())
+                    MessageBox.Show(dialog, Loc.T("About.Error") + Environment.NewLine + AuthorProfile.Url, dialog.Text);
+            }
+            logo.Click += (_, _) => OpenProfile();
+            profile.LinkClicked += (_, _) => OpenProfile();
+            panel.Controls.Add(logo);
+            panel.Controls.Add(profile);
+            panel.Controls.Add(Line(Loc.T("About.Note")));
+            var close = new Button { Text = Loc.T("Common.Close"), AutoSize = true,
+                Anchor = AnchorStyles.None, DialogResult = DialogResult.Cancel };
+            panel.Controls.Add(close);
+            dialog.CancelButton = close;
+            dialog.ShowDialog(this);
+        }
 
         private void ReadSettings()
         {

@@ -101,6 +101,52 @@ public final class MainActivity extends Screen {
         return card;
     }
 
+    private void openAuthor() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AMRZueib"))
+                    .addCategory(Intent.CATEGORY_BROWSABLE));
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            notice(t("Open github.com/AMRZueib in your browser", "افتح github.com/AMRZueib في المتصفح"));
+        }
+    }
+
+    private void showAbout() {
+        LinearLayout panel = box(false);
+        panel.setLayoutDirection(ar ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        panel.setGravity(Gravity.CENTER_HORIZONTAL);
+        panel.setPadding(dp(20), dp(20), dp(20), dp(8));
+        String version = getString(R.string.app_name);
+        try {
+            version += "  " + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException ignored) { }
+        TextView title = label(version, 19, INK, true);
+        title.setGravity(Gravity.CENTER);
+        add(panel, title, 0);
+        TextView description = label(t("Offline QR generator and reader", "توليد وقراءة رموز QR دون إنترنت"), 15, SUB, false);
+        description.setGravity(Gravity.CENTER);
+        add(panel, description, 6);
+        ImageButton author = new ImageButton(this);
+        author.setImageResource(R.drawable.amr_logo);
+        author.setPadding(0, 0, 0, 0);
+        author.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x44ffffff), surface(0xff103536, 18), null));
+        author.setContentDescription(t("Open AMRZueib on GitHub", "فتح حساب AMRZueib على GitHub"));
+        author.setOnClickListener(v -> openAuthor());
+        LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(104), dp(104));
+        size.topMargin = dp(18);
+        panel.addView(author, size);
+        Button link = button("AMRZueib  ·  GitHub", false, v -> openAuthor());
+        link.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        add(panel, link, 10);
+        TextView note = label(t("Use this program in a way that pleases Allah.", "استعمل البرنامج فيما يرضي الله."), 15, INK, false);
+        note.setGravity(Gravity.CENTER);
+        add(panel, note, 14);
+        ScrollView body = new ScrollView(this);
+        body.addView(panel);
+        new AlertDialog.Builder(this).setView(body)
+                .setPositiveButton(t("Close", "إغلاق"), null).show();
+    }
+
     private void render() {
         String[] old = values();
         boolean regenerate = png != null;
@@ -119,6 +165,13 @@ public final class MainActivity extends Screen {
         icon.setClipToOutline(true);
         top.addView(icon, dp(40), dp(40));
         flex(top, label(t("QR Tool", "أدوات QR"), 24, INK, true), 10);
+        ImageButton about = new ImageButton(this);
+        about.setImageResource(R.drawable.ic_about);
+        about.setBackgroundResource(android.R.drawable.list_selector_background);
+        about.setContentDescription(t("About QR Tool", "حول البرنامج"));
+        about.setTooltipText(about.getContentDescription());
+        about.setOnClickListener(v -> showAbout());
+        top.addView(about, dp(48), dp(48));
         top.addView(button(t("العربية", "English"), false, v -> {
             ar = !ar;
             getPreferences(0).edit().putBoolean("ar", ar).apply();

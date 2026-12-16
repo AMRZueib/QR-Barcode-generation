@@ -45,6 +45,9 @@
                 <Button Content="{DynamicResource Main.ReadQr}"
                         Classes="secondary"
                         Click="OpenReader_Click" />
+                <Button Content="{DynamicResource About.Title}"
+                        Classes="secondary"
+                        Click="About_Click" />
             </StackPanel>
         </Grid>
 

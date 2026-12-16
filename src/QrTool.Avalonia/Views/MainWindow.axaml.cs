@@ -40,6 +40,12 @@ public partial class MainWindow : Window
         DataContextChanged += MainWindow_DataContextChanged;
     }
 
+    private async void About_Click(object? sender, RoutedEventArgs e)
+    {
+        var about = new AboutWindow();
+        await about.ShowDialog(this);
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         previewTimer.Stop();

@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QrTool.Avalonia.Views.AboutWindow"
+        Title="{DynamicResource About.Title}" Icon="/Assets/QRlogo.ico"
+        Width="390" SizeToContent="Height" CanResize="False"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="White">
+    <StackPanel Margin="24" Spacing="12">
+        <TextBlock x:Name="VersionLabel" FontSize="22" FontWeight="Bold" Foreground="#132E39"
+                   HorizontalAlignment="Center" FlowDirection="LeftToRight"/>
+        <TextBlock Text="{DynamicResource About.Description}" TextAlignment="Center" Classes="hint"/>
+        <Button HorizontalAlignment="Center" Background="#103536" CornerRadius="18"
+                Padding="0" Cursor="Hand" Click="Profile_Click"
+                ToolTip.Tip="{DynamicResource About.Profile}"
+                AutomationProperties.Name="{DynamicResource About.Profile}">
+            <Border Background="#103536" CornerRadius="18">
+                <Image x:Name="Logo" Width="112" Height="112" FlowDirection="LeftToRight"/>
+            </Border>
+        </Button>
+        <Button x:Name="Profile" HorizontalAlignment="Center" Classes="secondary"
+                FlowDirection="LeftToRight" Cursor="Hand" Click="Profile_Click"/>
+        <TextBlock Text="{DynamicResource About.Note}" TextAlignment="Center" TextWrapping="Wrap"/>
+        <SelectableTextBlock x:Name="Fallback" IsVisible="False" TextWrapping="Wrap" TextAlignment="Center"/>
+        <Button Content="{DynamicResource Common.Close}" Classes="primary"
+                HorizontalAlignment="Stretch" IsCancel="True" Click="Close_Click"/>
+    </StackPanel>
+</Window>

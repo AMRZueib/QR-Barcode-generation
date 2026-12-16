@@ -1,6 +1,6 @@
 # QR Tool for Android
 
-**[Download QR Tool Beta for Android 8+ (APK)](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-1/QR-Tool-1.1.0-beta.1.apk)** · [Checksums and release notes](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-1) · [Send feedback](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md)
+**[Download QR Tool Beta for Android 8+ (APK)](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/android-beta-1.1.0-2/QR-Tool-1.1.0-beta.2.apk)** · [Checksums and release notes](https://github.com/AMRZueib/QR-Barcode-generation/releases/tag/android-beta-1.1.0-2) · [Send feedback](https://github.com/AMRZueib/QR-Barcode-generation/issues/new?template=android-beta.md)
 
 The public beta has its own app ID and [signing certificate](../CODE_SIGNING.md). It can coexist with the local debug app and a future F-Droid installation. Use sample data when reporting problems on GitHub.
 
