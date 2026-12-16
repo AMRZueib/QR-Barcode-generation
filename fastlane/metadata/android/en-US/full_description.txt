@@ -1,0 +1,5 @@
+Scan a QR code with the camera or read several codes from an image. Review the decoded text, copy it or share it. Links stay closed until you choose what to do with them.
+
+Create codes for text, websites, Wi-Fi, email, phone numbers, SMS, coordinates and contacts. Pick colors or enter hex values, add a center logo and set its size. QR Tool checks the result by reading it back and reduces or drops the logo if necessary.
+
+Save a 1024 × 1024 PNG or share it using Android. The app works in English and Arabic. Camera access is optional. QR processing stays on your device, with no account, ads or internet permission.

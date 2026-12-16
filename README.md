@@ -56,9 +56,9 @@ Select **Open reader**. Open an image, drop it into the window or paste it from 
 | Ctrl+Enter / Ctrl+S | Generate / export PNG |
 | Ctrl+O / Ctrl+V / Esc | Open, paste or close in the reader |
 
-## Android preview
+## Android
 
-The [Android project and build instructions](src/QrTool.Android/README.md) cover the bilingual mobile preview. It is separate from the stable desktop release.
+The [Android app](android/README.md) scans QR codes live or from images, creates eight types of codes and lets you add colors and a logo. Save a PNG or share it through Android. The Android 8+ app is built separately from the desktop editions. F-Droid packaging is prepared. The app is not yet listed.
 
 ## Build from source
 

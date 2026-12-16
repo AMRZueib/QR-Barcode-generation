@@ -1,0 +1,1 @@
+First native Android version with live scanning, image reading, eight content types, color and logo controls, PNG export and sharing.

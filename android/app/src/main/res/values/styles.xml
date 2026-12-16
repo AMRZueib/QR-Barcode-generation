@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name" translatable="false">QR Tool</string>
+    <style name="QrTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#00695C</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F3F7F6</item>
+        <item name="android:navigationBarColor">#132E36</item>
+        <item name="android:windowBackground">#F3F7F6</item>
+    </style>
+    <style name="ScanTheme" parent="android:style/Theme.Material.NoActionBar"/>
+</resources>

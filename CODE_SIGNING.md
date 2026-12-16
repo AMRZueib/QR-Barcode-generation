@@ -2,7 +2,7 @@
 
 ## Current status
 
-The public Windows downloads through **v1.0.1** are unsigned. No SignPath approval or certificate is claimed. The Android preview is a separate development build signed with a test key. It is outside the Windows signing process.
+The public Windows downloads through **v1.0.1** are unsigned. No SignPath approval or certificate is claimed. Android development builds use a test key and a separate application ID. The Android release build is unsigned for packaging by F-Droid. It is outside the Windows signing process.
 
 For v1.0.1, download [SHA256SUMS.txt](https://github.com/AMRZueib/QR-Barcode-generation/releases/download/v1.0.1/SHA256SUMS.txt) alongside the installer. From that directory in PowerShell, compare the displayed hashes.
 
